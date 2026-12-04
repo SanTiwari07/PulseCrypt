@@ -26,7 +26,13 @@
 
 - **Live deployment:** [pulse-crypt.vercel.app](https://pulse-crypt.vercel.app)
 - **Companion CLI repository:** [PulseCrypt-Crew-Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist)
-- **Demo walkthrough video:** Two caption-free 1080p desktop video masters are produced and archived locally during hackathon preparation (`submission/demo-video/renders/final/`); public video publishing is pending final channel upload.
+- **Demo walkthrough video:** [Watch on YouTube](https://youtu.be/d-CiM14Vayw)
+
+<p align="center">
+  <a href="https://youtu.be/d-CiM14Vayw">
+    <img src="docs/assets/social-preview.png" alt="Watch the PulseCrypt demonstration video on YouTube" width="680">
+  </a>
+</p>
 
 ---
 
