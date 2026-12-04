@@ -61,27 +61,29 @@ Every image below captures the running Next.js 15 application against real `osv.
 <table>
 <tr>
 <td width="50%">
-  <img src="docs/screenshots/hero-desktop.png" alt="PulseCrypt Haunted Storybook landing page with Berkshire Swash heading, owl illustration, and lockfile dropzone"><br>
-  <b>Haunted Storybook intake.</b> Drop or paste a lockfile, or launch any of the three inspection modes in one click. Private source stays local.
+  <img src="docs/screenshots/landing-desktop.png" alt="PulseCrypt Haunted Field Guide landing page with Berkshire Swash headline, moonlit owl artwork, and left-accented lockfile intake"><br>
+  <b>Haunted Field Guide intake.</b> Drop or paste a lockfile, or launch any of the three inspection samples in one click. Private source stays local.
 </td>
 <td width="50%">
-  <img src="docs/screenshots/live-crypt-map.png" alt="Live express-legacy Crypt Map showing Upper Ridge direct dependencies and Lower Vault transitive dependencies alongside telemetry Live notice"><br>
-  <b>Live Upper Ridge &amp; Lower Vault Crypt.</b> Height encodes reverse-dependent blast radius; tombstone notches and seals pair icon shapes with category color so status never relies on color alone.
+  <img src="docs/screenshots/crypt-desktop.png" alt="Calibration specimen Crypt Map showing distinct SVG monument silhouettes alongside the warm parchment Investigative Dossier"><br>
+  <b>Six stone silhouettes and Parchment Dossier.</b> Stature scales with reverse-dependent blast radius while fractured obelisks, riveted monoliths, slanted slabs, and clockwork tablets encode risk independent of color.
 </td>
 </tr>
 <tr>
 <td width="50%">
-  <img src="docs/screenshots/crypt-map-calibration.png" alt="Signal Calibration Fixture displaying Cursed, Possessed, Zombie, Bot-Masked, and Healthy dependencies side by side"><br>
-  <b>Six-category calibration fixture.</b> Demonstrates confirmed CVEs (`Cursed`), heuristic shifts (`Possessed`), dormant releases (`Zombie`), bot-only churn (`Bot-Masked`), missing data (`Unknown`), and healthy utilities (`Healthy`).
+  <img src="docs/screenshots/ledger-desktop.png" alt="Full-parity archival Ledger table next to live lodash dossier on express-legacy fixture"><br>
+  <b>Archival Ledger and live scoring.</b> Sortable dependency register paired with real-time <code>osv.dev</code>, <code>npm</code>, and <code>deps.dev</code> evidence.
 </td>
 <td width="50%">
-  <img src="docs/screenshots/static-diff-drawer.png" alt="Seance Evidence Drawer displaying signal breakdown, syntax-colored static migration diff, and Exorcist CLI command"><br>
-  <b>Seance Evidence Drawer &amp; static diff.</b> Inspect exact point math, view safe syntax-highlighted migration diffs, and export an Exorcism Manifest JSON for offline CLI refactoring.
+  <img src="docs/screenshots/remediation.png" alt="Warm parchment Evidence Dossier with syntax-highlighted static lodash migration diff and Exorcist CLI command"><br>
+  <b>Safe static migration diffs.</b> Preview exact replacement diffs in-browser and copy deterministic handoff commands for the offline companion CLI.
 </td>
 </tr>
 </table>
 
-A full-parity sortable **Ledger Table** sits one toggle away alongside category filters and live search so keyboard and screen-reader users inspect identical telemetry cleanly.
+Additional full-page, scanner drawer, methodology, and mobile views (`390x844` across landing, scanner, Crypt map, ledger, and dossier) are archived in [docs/screenshots/](docs/screenshots/).
+
+A full-parity sortable **Ledger archive** sits one toggle away alongside category filters and live search so keyboard and screen-reader users inspect identical telemetry cleanly.
 
 ## How PulseCrypt thinks
 
@@ -121,7 +123,7 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000` and try **Scan Legacy Express Demo**, **Scan Modern React Sample**, or **Signal Calibration Fixture (Demo Data)**, or upload any local `package-lock.json`.
+Open `http://localhost:3000` and try **Explore the demo**, **Modern React sample**, or **Calibration specimen (all risk states)**, or upload any local `package-lock.json`.
 
 ## Deployment status
 
