@@ -1,0 +1,9 @@
+flowchart LR
+    UI[Next.js Frontend] -->|POST JSON| API[/api/scan Route/]
+    API --> Cache[(Memory + Fixture Cache)]
+    API --> Deps[deps.dev/v3/versionbatch]
+    API --> Osv[osv.dev/v1/querybatch]
+    API --> Npm[registry.npmjs.org]
+    UI -->|Export Manifest| Crew[pulsecrypt-crew-exorcist]
+    Crew --> RegCheck[HTTP 200 Check]
+    RegCheck --> Sandbox[os.tmpdir npm test Gate]

@@ -1,0 +1,11 @@
+flowchart TD
+    A[Storybook Hero] --> B{Input Source}
+    B -->|1-Click Fixture| C[Express Legacy Lockfile]
+    B -->|File Drop| D[Uploaded package-lock.json]
+    C --> E[POST /api/scan]
+    D --> E
+    E --> F[deps.dev + osv.dev + npm Batch]
+    F --> G[Deterministic 0-100 Scorer]
+    G --> H[SVG Crypt / Ledger Table]
+    H --> I[Seance Drawer + Manifest Export]
+    I --> J[Kiro Crew Exorcist + npm test Gate]
