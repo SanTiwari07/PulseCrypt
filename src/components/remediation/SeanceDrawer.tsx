@@ -244,8 +244,24 @@ export function SeanceDrawer({
               Static Migration Diff ({diffState.runtimeVerificationStatus})
             </p>
             {diffState.diffPreview ? (
-              <pre className="mt-1.5 overflow-x-auto font-mono text-[10.5px] leading-relaxed text-[var(--text-primary)]">
-                {diffState.diffPreview.unifiedDiff}
+              <pre
+                aria-label="Static migration unified diff"
+                className="mt-1.5 overflow-x-auto font-mono text-[10.5px] leading-relaxed"
+              >
+                {diffState.diffPreview.unifiedDiff.split("\n").map((line, i) => {
+                  const tone = line.startsWith("+") && !line.startsWith("+++")
+                    ? "bg-[#1A2D23] text-[#72E3AD]"
+                    : line.startsWith("-") && !line.startsWith("---")
+                    ? "bg-[#351F1F] text-[#FF8A80]"
+                    : line.startsWith("---") || line.startsWith("+++")
+                    ? "text-[var(--accent-secondary)]"
+                    : "text-[var(--text-muted)]";
+                  return (
+                    <span key={`${i}-${line.slice(0, 12)}`} className={`block px-1 ${tone}`}>
+                      {line}
+                    </span>
+                  );
+                })}
               </pre>
             ) : (
               <p className="mt-1.5 text-[11px] text-[var(--text-primary)]">
@@ -253,6 +269,9 @@ export function SeanceDrawer({
                   "No automated patch recipe registered for this package yet. Review the recommended migration target above."}
               </p>
             )}
+            <p className="mt-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-1 font-mono text-[10px] text-[var(--text-primary)]">
+              npm run exorcise -- --manifest pulsecrypt-manifest-{pkg.name.replace(/[^a-z0-9-_]/gi, "_")}.json --target ./your-repo
+            </p>
             <p className="mt-1.5 text-[10px] text-[var(--text-muted)]">{diffState.note}</p>
           </div>
         )}

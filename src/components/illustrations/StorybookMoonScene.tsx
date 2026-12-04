@@ -9,23 +9,28 @@ export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolea
         role="img"
         aria-label="Hand-drawn flat Halloween illustration of an owl perched on a gnarled branch before an orange-ringed parchment moon"
       >
-        {/* Subtle outer charcoal frame */}
+        {/* Warm charcoal background seamlessly grounded into page canvas */}
         <rect
-          x="4"
-          y="4"
-          width="452"
-          height="352"
-          rx="10"
+          x="0"
+          y="0"
+          width="460"
+          height="360"
           fill="#221E1D"
-          stroke="#51463E"
-          strokeWidth="1.5"
         />
 
         {/* Organic burnt harvest orange silhouette cloud derived from template palette */}
         <path
-          d="M118 355C88 308 72 260 98 214C122 172 150 172 158 132C166 90 196 58 242 64C282 70 296 96 334 88C374 80 412 108 424 146C435 180 442 184 455 186V355H118Z"
+          d="M118 352C88 308 72 260 98 214C122 172 150 172 158 132C166 90 196 58 242 64C282 70 296 96 334 88C374 80 412 108 424 146C435 180 440 192 444 236C446 286 432 328 410 352H118Z"
           fill="#E95D06"
         />
+
+        {/* Soft storybook foreground silhouette ridge + distant crypt spires */}
+        <path
+          d="M12 356C72 332 138 338 202 346C284 356 358 326 448 348V360H12V356Z"
+          fill="#191514"
+        />
+        <rect x="64" y="322" width="14" height="24" rx="7" fill="#191514" />
+        <rect x="402" y="318" width="16" height="28" rx="8" fill="#191514" />
 
         {/* Concentric warm orange glow rings around moon */}
         <circle

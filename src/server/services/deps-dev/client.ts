@@ -34,7 +34,7 @@ export async function fetchDepsDevBatch(
   };
 
   const res = await safeJsonFetch<unknown>(
-    "https://api.deps.dev/v3/versionbatch",
+    "https://api.deps.dev/v3alpha/versionbatch",
     { method: "POST", body: payload, fetchImpl }
   );
 
@@ -83,7 +83,7 @@ export async function fetchDepsDevBatch(
           };
         };
       }>;
-    }>("https://api.deps.dev/v3/projectbatch", {
+    }>("https://api.deps.dev/v3alpha/projectbatch", {
       method: "POST",
       body: {
         requests: Array.from(projectIds).map((id) => ({ projectKey: { id } })),

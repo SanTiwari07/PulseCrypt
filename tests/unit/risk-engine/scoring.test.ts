@@ -55,7 +55,7 @@ describe("scorePackage deterministic risk engine", () => {
       makeTelemetry({
         name: "ms",
         lastPublishIso: "2022-01-01T00:00:00.000Z",
-        openSsfMaintainedScore: null,
+        openSsfMaintainedScore: 0,
       }),
       NOW
     );

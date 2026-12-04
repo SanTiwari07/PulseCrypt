@@ -117,6 +117,22 @@ export function PulseCryptApp() {
           </div>
         </section>
 
+        {/* Active Loading Feedback */}
+        {isScanning && (
+          <section
+            aria-live="polite"
+            aria-busy="true"
+            className="mt-8 rounded-lg border border-[var(--accent-secondary)]/60 bg-[var(--bg-secondary)] px-5 py-6"
+          >
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
+              Exhuming Manifest &amp; Querying Public Registries...
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Fetching OSV advisories, npm release/maintainer history, and deps.dev OpenSSF Scorecard signals. Private source code stays local.
+            </p>
+          </section>
+        )}
+
         {/* Live Scan Workspace */}
         {scanResult ? (
           <section aria-live="polite" className="mt-10 space-y-5">

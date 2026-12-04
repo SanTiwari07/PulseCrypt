@@ -51,8 +51,7 @@ export function evaluateStaleness(
     node.dependencies.length <= 1 &&
     telemetry.osvAdvisories.length === 0 &&
     !telemetry.maintainerChangeDetected &&
-    !telemetry.hasInstallScript &&
-    (maintainedScore === null || maintainedScore >= 3);
+    !telemetry.hasInstallScript;
 
   if (months >= 24 && (maintainedScore === null || maintainedScore < 3) && !isStableMinimalUtility) {
     return {
