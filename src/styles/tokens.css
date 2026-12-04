@@ -13,4 +13,8 @@
   --state-error: #d94436;
   --state-success: #4e9a76;
   --state-warning: #ffce34;
+  --font-berkshire: "Berkshire Swash";
+  --font-montserrat: "Montserrat";
+  --font-raleway: "Raleway";
+  --font-jetbrains-mono: "JetBrains Mono";
 }

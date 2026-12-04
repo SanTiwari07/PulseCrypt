@@ -1,39 +1,14 @@
 import type { Metadata } from "next";
-import {
-  Berkshire_Swash,
-  JetBrains_Mono,
-  Montserrat,
-  Raleway,
-} from "next/font/google";
+import "@fontsource/berkshire-swash/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/raleway/400.css";
+import "@fontsource/raleway/500.css";
+import "@fontsource/raleway/600.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "@/styles/globals.css";
-
-const berkshireSwash = Berkshire_Swash({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-berkshire",
-  display: "swap",
-});
-
-const montserrat = Montserrat({
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
-const raleway = Raleway({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
-  variable: "--font-raleway",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "PulseCrypt | Supply-Chain Necromancy & Dependency Risk Radar",
@@ -50,10 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${berkshireSwash.variable} ${montserrat.variable} ${raleway.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-screen antialiased bg-[var(--bg-primary)] text-[var(--text-primary)]">
         {children}
       </body>
