@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   title: "PulseCrypt | Supply-Chain Necromancy & Dependency Risk Radar",
   description:
     "Detect abandoned dependencies, bot-masked stagnation, and pre-CVE maintainer shifts inside an interactive Haunted Storybook Crypt.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
