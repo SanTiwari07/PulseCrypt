@@ -52,7 +52,7 @@ export function CryptCanvas({
               Height scales with reverse dependents
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {directNodes.map((pkg) => (
               <TombstoneNode
                 key={pkg.id}
@@ -73,7 +73,7 @@ export function CryptCanvas({
               Lower Vault &middot; Transitive Dependencies ({transitiveNodes.length})
             </h3>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {transitiveNodes.map((pkg) => (
               <TombstoneNode
                 key={pkg.id}

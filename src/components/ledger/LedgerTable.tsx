@@ -2,9 +2,18 @@
 
 import { ArrowDownUp } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { AnalyzedPackage } from "@/types/scan";
+import type { AnalyzedPackage, RiskCategory } from "@/types/scan";
 
 type SortKey = "riskScore" | "name" | "dependentCount";
+
+const CATEGORY_TEXT_CLASS: Record<RiskCategory, string> = {
+  Cursed: "text-[#FF6B5E]",
+  Possessed: "text-[#FF8533]",
+  Zombie: "text-[#FFCE34]",
+  "Bot-Masked": "text-[#B8AA99]",
+  Unknown: "text-[var(--text-muted)]",
+  Healthy: "text-[#62C595]",
+};
 
 export function LedgerTable({
   nodes,
@@ -103,7 +112,7 @@ export function LedgerTable({
                     ? `range ${pkg.declaredRange}`
                     : "unknown"}
                 </td>
-                <td className="px-3 py-2.5 font-mono font-semibold text-[var(--accent-secondary)]">
+                <td className={`px-3 py-2.5 font-mono font-semibold ${CATEGORY_TEXT_CLASS[pkg.category]}`}>
                   {pkg.category}
                 </td>
                 <td className="px-3 py-2.5 font-mono font-bold text-[var(--text-primary)]">

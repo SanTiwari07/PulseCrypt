@@ -60,7 +60,11 @@ export function TombstoneNode({
   const cfg = CATEGORY_STYLE[pkg.category];
   // Encode blast radius subtly into tombstone height padding
   const tallClass =
-    pkg.dependentCount >= 3 ? "min-h-[132px]" : pkg.dependentCount >= 1 ? "min-h-[116px]" : "min-h-[104px]";
+    pkg.dependentCount >= 3
+      ? "min-h-[146px]"
+      : pkg.dependentCount >= 1
+      ? "min-h-[126px]"
+      : "min-h-[108px]";
 
   return (
     <button

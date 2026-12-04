@@ -12,6 +12,9 @@ const CLASSIFICATION_LABELS: Record<RiskSignal["classification"], string> = {
 };
 
 interface StaticDiffResponse {
+  suggestion?: {
+    reasoning: string;
+  } | null;
   diffPreview: {
     changedFiles: string[];
     unifiedDiff: string;
@@ -163,7 +166,7 @@ export function SeanceDrawer({
           <p className="font-mono text-[10px] font-bold uppercase text-[var(--accent-primary)]">
             Observed Install Script (Review Required)
           </p>
-          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap break-all font-mono text-[11px] text-[var(--text-primary)]">
+          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] font-mono text-[11px] text-[var(--text-primary)]">
             {pkg.installScriptSnippet}
           </pre>
         </div>
@@ -186,7 +189,7 @@ export function SeanceDrawer({
               </span>
             </div>
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">{sig.explanation}</p>
-            <p className="mt-1.5 break-all font-mono text-[10px] text-[var(--text-muted)]">
+            <p className="mt-1.5 [overflow-wrap:anywhere] font-mono text-[10px] leading-relaxed text-[var(--text-muted)]">
               [{CLASSIFICATION_LABELS[sig.classification]} &middot; {sig.source}] {sig.evidence}
             </p>
           </div>
@@ -235,14 +238,21 @@ export function SeanceDrawer({
           )}
         </div>
 
-        {diffState?.diffPreview && (
+        {diffState && (
           <div className="mt-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-2.5 text-xs">
             <p className="font-mono text-[10px] uppercase text-[var(--accent-secondary)]">
               Static Migration Diff ({diffState.runtimeVerificationStatus})
             </p>
-            <pre className="mt-1.5 overflow-x-auto font-mono text-[10.5px] leading-relaxed text-[var(--text-primary)]">
-              {diffState.diffPreview.unifiedDiff}
-            </pre>
+            {diffState.diffPreview ? (
+              <pre className="mt-1.5 overflow-x-auto font-mono text-[10.5px] leading-relaxed text-[var(--text-primary)]">
+                {diffState.diffPreview.unifiedDiff}
+              </pre>
+            ) : (
+              <p className="mt-1.5 text-[11px] text-[var(--text-primary)]">
+                {diffState.suggestion?.reasoning ??
+                  "No automated patch recipe registered for this package yet. Review the recommended migration target above."}
+              </p>
+            )}
             <p className="mt-1.5 text-[10px] text-[var(--text-muted)]">{diffState.note}</p>
           </div>
         )}

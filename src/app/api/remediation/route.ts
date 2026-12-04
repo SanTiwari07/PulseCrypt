@@ -10,6 +10,18 @@ const STATIC_DIFF_PREVIEWS: Record<
   string,
   { changedFiles: string[]; unifiedDiff: string; limitations: string[] }
 > = {
+  lodash: {
+    changedFiles: ["package.json", "src/utils/pickFields.js"],
+    unifiedDiff: `--- a/src/utils/pickFields.js
++++ b/src/utils/pickFields.js
+-const _ = require("lodash");
+-module.exports.pickKeys = (obj, keys) => _.pick(obj, keys);
++module.exports.pickKeys = (obj, keys) =>
++  Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));`,
+    limitations: [
+      "Verify edge-case semantics for deep clones (`cloneDeep` -> `structuredClone`) or custom comparators with unit tests.",
+    ],
+  },
   request: {
     changedFiles: ["package.json", "src/weatherClient.js"],
     unifiedDiff: `--- a/src/weatherClient.js
