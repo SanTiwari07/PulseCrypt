@@ -192,4 +192,7 @@ See [SECURITY.md](SECURITY.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) fo
 
 ## License and credits
 
-Built by [Sanskar Tiwari](https://github.com/SanTiwari07) and Shambhavi Patil as an open-source release originally created for Kiroween 2026. Typography, illustration lineage, and public API acknowledgments are documented in [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md). Released under the [MIT License](LICENSE).
+- **Contributors:** [Sanskar Tiwari](https://github.com/SanTiwari07), [Shambhavi Patil](https://github.com/Shambhavi500)
+- **Origin:** Built as an open-source release for Kiroween 2026
+- **Attributions:** [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md)
+- **License:** [MIT License](LICENSE)
