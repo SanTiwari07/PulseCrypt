@@ -1,139 +1,195 @@
 <p align="center">
-  <img src="docs/brand/banner.png" alt="PulseCrypt: Pre-CVE dependency risk and supply-chain necromancy inside a Haunted Storybook Crypt. Warm charcoal card paired with burnt orange owl silhouette illustration and signal legend chips." width="100%">
+  <img src="docs/assets/banner.png" alt="PulseCrypt: Dependency intelligence beyond known vulnerabilities" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/telemetry-osv.dev%20%C2%B7%20npm%20%C2%B7%20deps.dev-123232?style=flat-square" alt="Live osv.dev, npm, and deps.dev telemetry">
-  <img src="https://img.shields.io/badge/tests-34%20web%20%2B%205%20CLI%20passing-065f2c?style=flat-square" alt="34 web and 5 CLI tests passing">
-  <img src="https://img.shields.io/badge/kiro-specs%20%C2%B7%20steering%20%C2%B7%20hooks-E95D06?style=flat-square" alt="Kiro specs, steering, and hooks">
-  <img src="https://img.shields.io/badge/license-MIT-4d5c58?style=flat-square" alt="MIT License">
+  <a href="https://github.com/SanTiwari07/PulseCrypt/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SanTiwari07/PulseCrypt/ci.yml?branch=main&style=flat-square&label=CI&color=285D44" alt="CI status"></a>
+  <a href="https://pulse-crypt.vercel.app"><img src="https://img.shields.io/badge/live%20app-vercel-E95D06?style=flat-square" alt="Live deployment on Vercel"></a>
+  <img src="https://img.shields.io/badge/Next.js-15-221E1D?style=flat-square" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/TypeScript-5.8-221E1D?style=flat-square" alt="TypeScript 5.8">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-51463E?style=flat-square" alt="MIT License"></a>
 </p>
 
 <p align="center">
-  <a href="#thursday-1142-pm-release-night">The problem</a> &middot;
-  <a href="#what-pulsecrypt-does">What it does</a> &middot;
-  <a href="#a-walk-through-the-app">Screens</a> &middot;
-  <a href="#how-pulsecrypt-thinks">How it thinks</a> &middot;
-  <a href="#architecture">Architecture</a> &middot;
-  <a href="#kiro-workflow-and-companion-cli">Kiro &amp; CLI</a> &middot;
-  <a href="#run-it">Run it</a>
+  <a href="https://pulse-crypt.vercel.app"><b>Live App</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist"><b>Companion CLI</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#risk-methodology">Methodology</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#system-architecture">Architecture</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#getting-started">Getting Started</a>
 </p>
+
+**PulseCrypt** is a deterministic supply-chain dependency intelligence application built with Next.js and TypeScript. It pairs confirmed vulnerability lookups with package health, maintainer ownership, and lifecycle hook evidence inside a visual Crypt map and an accessible archival Ledger.
+
+- **Live deployment:** [pulse-crypt.vercel.app](https://pulse-crypt.vercel.app)
+- **Companion CLI repository:** [PulseCrypt-Crew-Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist)
+- **Demo walkthrough video:** Two caption-free 1080p desktop video masters are produced and archived locally during hackathon preparation (`submission/demo-video/renders/final/`); public video publishing is pending final channel upload.
 
 ---
 
-## Thursday, 11:42 pm, release night
+## The problem
 
-Your CI pipeline passes `npm audit` with zero red blockers on a forty-package lockfile. Three transitive packages have no published CVE yet, so every traditional dashboard glows green.
+Conventional security scanners like `npm audit` work well for cataloged CVEs, but supply-chain risk frequently appears before a CVE is published. A dependency lockfile can clear an advisory check while still carrying warning signs worth reviewing:
 
-Look closer inside `package-lock.json` and a different picture emerges. One direct package has not pushed a non-bot commit in three years. A maintainer handle disappeared two patch releases ago and was replaced by an unverified account. A deep utility silently added a `postinstall` shell script last quarter. Another package is deprecated on npm while teams keep importing its legacy API.
+- Packages left unmaintained for years with declining maintainer responsiveness.
+- Releases explicitly marked deprecated upstream without replacement tooling in place.
+- Maintainer sets rotating abruptly between published npm versions.
+- Lifecycle scripts (`preinstall`, `install`, `postinstall`) appearing in package manifests.
+- Partial or rate-limited registry lookups silently treated as clean passes.
 
-A binary pass/fail security badge cannot separate an urgent supply-chain shift from a harmless stable helper like `ms`. Engineers either ignore alert fatigue or ship silent single points of failure.
-
-**PulseCrypt was built for that audit.**
-
-### Why binary scanners miss early risk
-
-| Signal Surface | What Traditional CVE Tools Do | What PulseCrypt Measures |
-|---|---|---|
-| **Dormant packages without CVEs** | Report clean / zero vulnerabilities | Scores release age paired with `deps.dev` OpenSSF Maintained score (`Zombie`) |
-| **Sudden maintainer ownership changes** | Ignore npm publisher deltas | Compares current release maintainers with the prior release (`Possessed`, heuristic warning) |
-| **New lifecycle scripts** | Silent unless a known IOC database hits | Inspects `preinstall`, `install`, and `postinstall` additions cleanly without running them |
-| **Missing upstream metadata** | Either skip silently or assume safe | Labels missing endpoints `unavailable` (`Unknown`), never conflating absent data with safety |
+Stale or hook-using packages are not automatically compromised, and conventional advisory scanners remain essential. PulseCrypt adds deterministic context around package maintenance and provenance alongside CVE evidence while keeping missing telemetry explicitly labeled `unavailable`.
 
 ## What PulseCrypt does
 
-PulseCrypt treats dependency auditing as inspectable evidence rather than opaque magic numbers. Every package node inside a `package-lock.json` (v1, v2, v3) or `package.json` passes through deterministic verification stages:
+1. **Provide a dependency manifest:** Upload or paste `package-lock.json` (`lockfileVersion` 1, 2, or 3) or `package.json`, or run one of three built-in samples (`express-legacy`, `modern-react`, or `mixed-signals`). Only dependency names and resolved versions are queried upstream.
+2. **Retrieve public intelligence:** `/api/scan` concurrently queries allowlisted endpoints at `api.osv.dev`, `registry.npmjs.org`, and `api.deps.dev/v3alpha`.
+3. **Calculate deterministic risk signals:** `scorePackage()` evaluates each node across five transparent rule modules into a clamped `0..100` integer score without language-model score generation.
+4. **Explore the Crypt map:** View direct dependencies along the Upper Ridge and transitive dependencies in the Lower Vault, with stone height scaling by reverse-dependent references and distinct SVG monument shapes avoiding color-only encoding.
+5. **Inspect supporting evidence:** Open any node's Evidence Dossier to read exact signal contributions, source provenance, and escaped lifecycle hook strings, or toggle the sortable Ledger archive for tabular and keyboard parity.
+6. **Preview static remediation:** For supported packages (`lodash`, `request`, `moment`), preview deterministic static replacement diffs from `/api/remediation`.
+7. **Export an Exorcism Manifest:** Download a structured JSON manifest for offline dry-run refactoring and isolated verification inside [PulseCrypt-Crew-Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist).
 
-1. **Local Lockfile Parsing (`src/server/parsers/lockfile.ts`):** Builds a deduplicated directed dependency graph client-protected up to 5 MB. Private source files never leave your machine; only package names and versions query public registries.
-2. **Live Registry Enrichment (`src/server/services/`):** Concurrently queries `api.osv.dev/v1/querybatch`, `registry.npmjs.org`, and `api.deps.dev/v3alpha`. Failed or partial upstream calls degrade gracefully with explicit telemetry notices.
-3. **Deterministic Risk Scoring (`0..100`):** Combines confirmed OSV advisories, npm deprecation notices, release staleness calibrated against OpenSSF Maintained scores, and heuristic warnings (`MaintainerFlip`, `InstallScript`, `Bot-Mask`).
+## Product experience
 
-### Three promises
-
-- **The language model never invents a risk score.** Every integer point contribution is computed by deterministic unit-tested TypeScript rules (`scorePackage()`), with exact signal source citations attached.
-- **Heuristic warnings stay distinct from confirmed compromise.** Maintainer shifts and install scripts prompt human review as heuristic indicators rather than falsely claiming malicious proof.
-- **Untrusted package code never runs on the host or web server.** Migration diffs are drafted statically and handed off via Exorcism Manifests to the standalone companion CLI ([PulseCrypt-Crew-Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist)).
-
-## A walk through the app
-
-Every image below captures the running Next.js 15 application against real `osv.dev`, `npm`, and `deps.dev/v3alpha` responses.
+All screenshots below capture the running production Next.js 15 interface against real telemetry and built-in inspection fixtures.
 
 <table>
-<tr>
-<td width="50%">
-  <img src="docs/screenshots/landing-desktop.png" alt="PulseCrypt Haunted Field Guide landing page with Berkshire Swash headline, moonlit owl artwork, and left-accented lockfile intake"><br>
-  <b>Haunted Field Guide intake.</b> Drop or paste a lockfile, or launch any of the three inspection samples in one click. Private source stays local.
-</td>
-<td width="50%">
-  <img src="docs/screenshots/crypt-desktop.png" alt="Calibration specimen Crypt Map showing distinct SVG monument silhouettes alongside the warm parchment Investigative Dossier"><br>
-  <b>Six stone silhouettes and Parchment Dossier.</b> Stature scales with reverse-dependent blast radius while fractured obelisks, riveted monoliths, slanted slabs, and clockwork tablets encode risk independent of color.
-</td>
-</tr>
-<tr>
-<td width="50%">
-  <img src="docs/screenshots/ledger-desktop.png" alt="Full-parity archival Ledger table next to live lodash dossier on express-legacy fixture"><br>
-  <b>Archival Ledger and live scoring.</b> Sortable dependency register paired with real-time <code>osv.dev</code>, <code>npm</code>, and <code>deps.dev</code> evidence.
-</td>
-<td width="50%">
-  <img src="docs/screenshots/remediation.png" alt="Warm parchment Evidence Dossier with syntax-highlighted static lodash migration diff and Exorcist CLI command"><br>
-  <b>Safe static migration diffs.</b> Preview exact replacement diffs in-browser and copy deterministic handoff commands for the offline companion CLI.
-</td>
-</tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/landing-desktop.png" alt="PulseCrypt Haunted Field Guide landing screen with manifest uploader and owl illustration"><br>
+      <b>Manifest intake.</b> Drop or paste a lockfile up to 5 MB, or launch built-in fixtures directly from the hero panel.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/crypt-desktop.png" alt="Crypt visualization on mixed-signals fixture showing distinct stone silhouettes and parchment Evidence Dossier"><br>
+      <b>Crypt map and Evidence Dossier.</b> Fractured obelisks, riveted monoliths, slanted slabs, and clockwork tablets encode risk class and blast radius together.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/ledger-desktop.png" alt="Sortable Ledger archive next to live lodash telemetry on express-legacy fixture"><br>
+      <b>Sortable Ledger archive.</b> Complete keyboard-accessible table parity displaying version, classification, risk score, reverse dependents, and telemetry coverage.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/remediation.png" alt="Static migration diff preview and Exorcism Manifest export inside the lodash dossier"><br>
+      <b>Static migration preview.</b> Inspect unified diffs, copy the offline CLI command, or export an Exorcism Manifest for the companion tool.
+    </td>
+  </tr>
 </table>
 
-Additional full-page, scanner drawer, methodology, and mobile views (`390x844` across landing, scanner, Crypt map, ledger, and dossier) are archived in [docs/screenshots/](docs/screenshots/).
+Additional views covering the raw JSON editor ([scanner-desktop.png](docs/screenshots/scanner-desktop.png)), the risk methodology page ([about-desktop.png](docs/screenshots/about-desktop.png)), and `390x844` mobile layouts ([landing-mobile.png](docs/screenshots/landing-mobile.png), [crypt-mobile.png](docs/screenshots/crypt-mobile.png), [ledger-mobile.png](docs/screenshots/ledger-mobile.png), [evidence-mobile.png](docs/screenshots/evidence-mobile.png)) are stored in [docs/screenshots/](docs/screenshots/).
 
-A full-parity sortable **Ledger archive** sits one toggle away alongside category filters and live search so keyboard and screen-reader users inspect identical telemetry cleanly.
+## Core functionality
 
-## How PulseCrypt thinks
+- **Local lockfile parser (`src/server/parsers/lockfile.ts`):** Enforces a 5 MB payload ceiling, supports `package-lock.json` v1/v2/v3 and `package.json`, distinguishes resolved versions from unpinned declarations, and tracks hoisted direct dependencies accurately.
+- **Concurrent upstream enrichment (`src/server/services/enricher.ts`):** Queries OSV advisories in batch, fetches npm packuments (capped at 30 prioritized packages per scan to protect unauthenticated rate limits), and resolves OpenSSF Scorecard `Maintained` metrics via `api.deps.dev/v3alpha`.
+- **Deterministic scoring engine (`src/server/risk-engine/`):** Evaluates five independent signal modules (`osvVulnerability`, `staleness`, `maintainerFlip`, `installScript`, `botMask`) against a fixed observation timestamp for reproducible scores.
+- **Crypt visualization and accessible Ledger (`CryptCanvas.tsx`, `LedgerTable.tsx`):** Couples top-60 interactive SVG monument nodes with a full-package sortable data table and category filters.
+- **Static remediation previews (`src/app/api/remediation/route.ts`):** Serves server-side static unified diffs (`lodash`, `request`, `moment`) and packages remediation context into downloadable manifests without executing target code.
+- **Cached calibration fixtures (`src/lib/cache/fixtures.ts`):** Built-in sample manifests ensure demonstration reliability while explicitly labeling cached fallback mode when live upstreams fail.
 
-- **Confirmed Vulnerability (`+15` to `+30`):** Direct version match from `api.osv.dev/v1/querybatch` (`Cursed`).
-- **Observed Deprecation or Stagnation (`+25` to `+35`):** Official npm deprecation notice or `>=24` months without releases paired with low OpenSSF Maintained scores (`Zombie`). Minimal zero-CVE micro-utilities with at most one dependency (such as `ms`) remain `Healthy` to avoid false-positive age penalties.
-- **Maintainer Ownership Shift (`+30`, Heuristic):** Compares maintainer handles on the inspected version against the prior release (`Possessed`).
-- **Install Lifecycle Hooks (`+10` to `+25`, Heuristic):** Surfaces `preinstall`, `install`, or `postinstall` commands escaped strictly as text.
+## Risk methodology
 
-## Architecture
+PulseCrypt assigns each analyzed dependency a `0..100` integer risk score and classifies it according to observed vs. heuristic evidence rules in `src/server/risk-engine/scoring/scorePackage.ts`:
+
+| Category | Meaning | Supporting evidence | Important limitations |
+|---|---|---|---|
+| **Cursed** | Confirmed vulnerability on inspected version | Matching advisory IDs from `api.osv.dev/v1/querybatch` | Depends on advisories published in OSV at evaluation time |
+| **Possessed** | Structural shift requiring maintainer verification | Maintainer handle changes vs. prior release or newly added install hooks (heuristic) | Legitimate co-maintainer onboarding and build scripts trigger warnings; requires human inspection |
+| **Zombie** | Deprecated or sustained inactivity | Official npm `deprecated` notice, or `>= 24` months stale paired with low OpenSSF `Maintained` score | Stable minimal utilities (zero advisories, no shifts/hooks, `<= 1` dependency, e.g. `ms`) are exempted |
+| **Bot-Masked** | Automated updates without recent human commits | Heuristic threshold (`>= 85%` bot commit ratio when commit authorship telemetry is present) | Repository commit telemetry is omitted for packages without sampled commit history |
+| **Unknown** | Insufficient upstream verification | Core telemetry calls (`availability === "unavailable"` or both OSV and staleness unavailable) | Never promoted to Healthy; indicates missing data rather than elevated threat |
+| **Healthy** | No active risk indicators triggered | Inspected live or fixture telemetry with `0` advisory matches and score `< 25` | **Does not guarantee zero security issues**; zero-day or uncataloged flaws cannot be ruled out |
+
+Confirmed CVE matches (`Cursed`) are kept visually and structurally distinct from heuristic warnings (`Possessed`, `Bot-Masked`) inside both the Evidence Dossier and `/about`. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) and the live [Methodology page](https://pulse-crypt.vercel.app/about) for full boundaries.
+
+## System architecture
 
 <p align="center">
-  <img src="docs/architecture/architecture-overview.png" alt="PulseCrypt four-stage pipeline from lockfile parser through allowlisted APIs and deterministic engine to the isolated PulseCrypt-Crew-Exorcist CLI companion" width="100%">
+  <img src="docs/diagrams/architecture.svg" alt="PulseCrypt four-stage pipeline from Next.js manifest intake through OSV, npm, and deps.dev enrichment and deterministic scoring to Evidence UI and Crew Exorcist CLI" width="100%">
 </p>
 
-Detailed module boundaries and security notes live in [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) and [SECURITY.md](SECURITY.md).
+Editable diagram source and module details are maintained in [docs/diagrams/system_architecture.mmd](docs/diagrams/system_architecture.mmd) and [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
 
-## Kiro workflow and companion CLI
+## Technology stack
 
-- **Kiro Spec-Driven Engineering ([docs/KIRO_WORKFLOW.md](docs/KIRO_WORKFLOW.md)):** Root `.kiro/specs/pulsecrypt-core/`, `.kiro/steering/pulsecrypt-standards.md`, and `.kiro/hooks/vitest-on-save.kiro.hook` codify EARS requirements, Spec It Safe security constraints, and `fast-check` property invariants verified across 150+ randomized runs per assertion.
-- **Standalone Kiro Crew Companion ([PulseCrypt-Crew-Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist)):** Separate MIT repository exposing both an offline migration CLI (`npm run exorcise`) and a stdio MCP server (`.mcp.json`) for automated `request -> fetch()`, `moment -> dayjs`, and `lodash -> structuredClone()` static diffs. It probes Docker before allowing container test execution and marks runtime tests unavailable whenever the container daemon is inactive.
+| Layer | Technologies |
+|---|---|
+| Web framework & UI | Next.js 15, React 19, TypeScript 5.8, Tailwind CSS 4, `lucide-react` |
+| Validation & testing | Zod 4, Vitest 4, `fast-check`, ESLint 9 |
+| Intelligence sources | `api.osv.dev/v1/querybatch`, `registry.npmjs.org`, `api.deps.dev/v3alpha` |
+| Typography | `Berkshire Swash`, `Raleway`, `Montserrat`, `JetBrains Mono` (Fontsource) |
 
-## Run it
+## Getting started
+
+Requires **Node.js 20+** (CI runs on Node 22). No required API keys or paid environment variables are needed for core operation.
 
 ```bash
-# 1. Clone and install dependencies
 git clone https://github.com/SanTiwari07/PulseCrypt.git
 cd PulseCrypt
 npm install
 
-# 2. Run typecheck, ESLint, 34 unit/property/regression tests, and Next.js build
+# Run local development server
+npm run dev
+```
+
+Open `http://localhost:3000` and select **Explore the demo**, **Modern React sample**, **Calibration specimen**, or drop a local `package-lock.json` or `package.json`.
+
+To verify a production build locally:
+
+```bash
+npm run build
+npm run start
+```
+
+## Testing and verification
+
+All quality gates defined in [package.json](package.json) and [.github/workflows/ci.yml](.github/workflows/ci.yml):
+
+```bash
 npm run typecheck
 npm run lint
 npm run test
 npm run build
-
-# 3. Launch locally
-npm run dev
 ```
 
-Open `http://localhost:3000` and try **Explore the demo**, **Modern React sample**, or **Calibration specimen (all risk states)**, or upload any local `package-lock.json`.
+Test suites live under [tests/](tests/) and cover unit rules, lockfile parser invariants, Zod schema bounds, randomized `fast-check` property checks (`tests/unit/risk-engine/properties.test.ts`), enricher fallback behavior, and `/api/scan` integration matrix tests.
 
-## Deployment status
+## Kiro development workflow
 
-The production Next.js build (`npm run build`) and headless Chromium end-to-end suite (`npm run start`) pass cleanly on all endpoints (`/`, `/about`, `/api/scan`, `/api/remediation`). Public cloud hosting via Vercel can be linked directly from this GitHub repository (`SanTiwari07/PulseCrypt`) with zero paid services or custom secrets required.
+Tracked `.kiro/` engineering artifacts remain versioned in the repository and document design invariants and test hooks:
 
-## Known limitations
+- **Specification ([.kiro/specs/pulsecrypt-core/](.kiro/specs/pulsecrypt-core/)):** `requirements.md`, `design.md`, and `tasks.md` formalize EARS requirements (`REQ-1` to `REQ-5`), SSRF allowlist constraints (`SEC-1` to `SEC-4`), and mathematical determinism properties (`PROP-1` to `PROP-4`).
+- **Steering ([.kiro/steering/pulsecrypt-standards.md](.kiro/steering/pulsecrypt-standards.md)):** Codifies Haunted Storybook contrast standards, escaped untrusted metadata rules, and non-fabrication of telemetry.
+- **Automated Hook ([.kiro/hooks/vitest-on-save.kiro.hook](.kiro/hooks/vitest-on-save.kiro.hook)):** Targets server, parser, schema, and risk-engine modifications with `npm run test`.
 
-- **External API rate limits:** Heavy unauthenticated lockfiles querying `registry.npmjs.org` are capped cleanly (`30` prioritized packuments per request) with explicit `partial` / `unavailable` markers rather than hanging.
-- **Runtime container sandboxing:** Isolated verification inside `PulseCrypt-Crew-Exorcist` requires a running Docker Engine daemon on the host; when inactive, only static AST/text migration diffs are emitted and labeled honestly (`unavailable (container isolation daemon inactive)`).
+During implementation, spec-driven property verification caught real defects including direct hoisted dependency misclassification in `package-lock.json` v3 (`PROP-3`), broken `deps.dev/v3/versionbatch` HTTP 404 responses resolved by switching to `api.deps.dev/v3alpha`, and fragile callback regex matching in the companion CLI. See [docs/KIRO_WORKFLOW.md](docs/KIRO_WORKFLOW.md) for environment details and audit notes.
 
-## Attributions and license
+## Companion application
 
-Built by [Sanskar Tiwari](https://github.com/SanTiwari07) for **Kiroween 2026**. Visual inspiration, font attributions, and public registry data sources are listed in [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md). Released under the [MIT License](LICENSE).
+Remediation previews in PulseCrypt stay read-only on the web server. To act on findings locally, export an Exorcism Manifest from any flagged dossier and pass it to **[PulseCrypt Crew Exorcist](https://github.com/SanTiwari07/PulseCrypt-Crew-Exorcist)**:
+
+```text
+PulseCrypt Dossier -> Export exorcism manifest (.json)
+                   -> npm run exorcise -- --manifest <file> --target <app-dir>
+                   -> Dry-run unified diffs + fail-closed Docker isolation check
+```
+
+Crew Exorcist handles manifest validation, supported static code rewrites (`request`, `moment`, `lodash`), optional `--apply` disk updates, JSON reporting, and explicit reporting when containerized runtime verification is unavailable.
+
+## Security and limitations
+
+- **Heuristic warnings are not proof of malice:** Ownership changes, lifecycle hooks, and bot commit ratios indicate review priority; normal packages use them legitimately.
+- **Registry coverage varies:** Large lockfiles cap live npm packument requests at 30 prioritized dependencies per scan, and `deps.dev` / repository commit telemetry may be incomplete.
+- **Cached vs. live telemetry transparency:** Fallback demonstration data is explicitly flagged; custom manifests report unavailable upstreams as `Unknown`, never `Healthy`.
+- **Static diffs require developer review:** Suggested code changes (`fetch`, `dayjs`, `structuredClone`) alter async contracts or edge behavior and should pass your application test suite before merging.
+- **Containerized verification depends on Docker:** Runtime test execution occurs only in the companion CLI when a local Docker Engine daemon is active; otherwise runtime verification is labeled `unavailable`.
+- **Manifest data minimization:** Source code files are not uploaded; `/api/scan` receives dependency names and versions parsed from your manifest to query public registries.
+
+See [SECURITY.md](SECURITY.md) and [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for complete disclosures.
+
+## License and credits
+
+Built by [Sanskar Tiwari](https://github.com/SanTiwari07) as an open-source release originally created for Kiroween 2026. Typography, illustration lineage, and public API acknowledgments are documented in [docs/ATTRIBUTIONS.md](docs/ATTRIBUTIONS.md). Released under the [MIT License](LICENSE).
