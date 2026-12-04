@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run Vitest on Server & Lib Edits",
+  "description": "Runs unit tests whenever deterministic parsing, risk scoring, or validation files change.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/server/**/*.ts", "src/lib/**/*.ts", "src/schemas/**/*.ts"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run test"
+  }
+}

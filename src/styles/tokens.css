@@ -1,0 +1,16 @@
+:root {
+  --bg-primary: #221e1d;
+  --bg-secondary: #2d2725;
+  --bg-crypt: #191514;
+  --bg-parchment: #feedcd;
+  --accent-primary: #e95d06;
+  --accent-secondary: #ffce34;
+  --text-primary: #feedcd;
+  --text-muted: #b8aa99;
+  --text-ink: #1b1615;
+  --border-subtle: #51463e;
+  --state-hover: #d14f00;
+  --state-error: #d94436;
+  --state-success: #4e9a76;
+  --state-warning: #ffce34;
+}

@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./animations.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-raleway), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2.display-storybook {
+    font-family: var(--font-berkshire), Georgia, serif;
+  }
+
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+  }
+}
