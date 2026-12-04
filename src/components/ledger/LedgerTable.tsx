@@ -46,7 +46,7 @@ export function LedgerTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)]">
+    <div className="no-scrollbar animate-hero-rise overflow-x-auto rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)]">
       <table className="w-full border-collapse text-left text-xs">
         <thead>
           <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-muted)]">

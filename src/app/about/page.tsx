@@ -9,7 +9,7 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Charcoal Title Header */}
-        <section className="mx-auto max-w-[960px] px-5 py-12 md:px-8">
+        <section className="animate-hero-rise mx-auto max-w-[960px] px-5 py-12 md:px-8">
           <h1 className="text-4xl text-[var(--text-primary)] sm:text-5xl">
             How PulseCrypt evaluates risk
           </h1>
@@ -19,7 +19,7 @@ export default function AboutPage() {
         </section>
 
         {/* Warm Parchment Methodology Archive */}
-        <section className="parchment-sheet border-t-4 border-[var(--accent-primary)] py-12 md:py-16">
+        <section id="scoring-signals" className="parchment-sheet border-t-4 border-[var(--accent-primary)] py-12 md:py-16">
           <div className="mx-auto max-w-[960px] px-5 md:px-8">
             <h2 className="font-display text-2xl text-[var(--ink-charcoal)]">
               Scoring signals and verification boundaries

@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileCode2, ShieldAlert, X } from "lucide-react";
+import { Check, Copy, Download, FileCode2, ShieldAlert, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { AnalyzedPackage, RiskSignal } from "@/types/scan";
 
@@ -35,9 +35,11 @@ export function SeanceDrawer({
 }) {
   const [diffState, setDiffState] = useState<StaticDiffResponse | null>(null);
   const [loadingDiff, setLoadingDiff] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
 
   useEffect(() => {
     setDiffState(null);
+    setCopiedCmd(false);
   }, [pkg?.id]);
 
   if (!pkg) {
@@ -110,8 +112,9 @@ export function SeanceDrawer({
 
   return (
     <aside
+      key={pkg.id}
       aria-label="Evidence dossier"
-      className={`vellum-dossier rounded-sm border-l-4 ${spineColor} p-6 shadow-md`}
+      className={`vellum-dossier animate-dossier-enter rounded-sm border-l-4 ${spineColor} p-6 shadow-md`}
     >
       {/* Dossier Header */}
       <div className="flex items-start justify-between gap-3 border-b border-[var(--border-vellum)] pb-4">
@@ -176,7 +179,7 @@ export function SeanceDrawer({
           <p className="font-semibold text-[var(--state-oxblood)]">
             Observed install script (not executed)
           </p>
-          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] bg-[var(--ink-charcoal)] p-2 font-mono text-[11px] text-[var(--bg-parchment)]">
+          <pre className="no-scrollbar mt-1 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere] bg-[var(--ink-charcoal)] p-2 font-mono text-[11px] text-[var(--bg-parchment)]">
             {pkg.installScriptSnippet}
           </pre>
         </div>
@@ -232,7 +235,7 @@ export function SeanceDrawer({
           <button
             type="button"
             onClick={handleExportManifest}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-bold text-[var(--text-ink)] hover:bg-[var(--state-hover)]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-bold text-[var(--text-ink)] transition-all duration-150 hover:bg-[var(--state-hover)] active:scale-[0.98]"
           >
             <Download className="h-3.5 w-3.5" />
             Export exorcism manifest
@@ -243,7 +246,7 @@ export function SeanceDrawer({
               type="button"
               disabled={loadingDiff}
               onClick={handleLoadDiffPreview}
-              className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-[var(--ink-charcoal)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-charcoal)] hover:bg-[var(--ink-charcoal)] hover:text-[var(--bg-parchment)] disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-sm border border-[var(--ink-charcoal)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-charcoal)] transition-all duration-150 hover:bg-[var(--ink-charcoal)] hover:text-[var(--bg-parchment)] active:scale-[0.98] disabled:opacity-50"
             >
               <FileCode2 className="h-3.5 w-3.5" />
               {loadingDiff ? "Drafting..." : "Preview migration diff"}
@@ -252,14 +255,14 @@ export function SeanceDrawer({
         </div>
 
         {diffState && (
-          <div className="mt-3 rounded-sm bg-[var(--ink-charcoal)] p-3 text-xs text-[var(--bg-parchment)]">
+          <div className="animate-hero-rise mt-3 rounded-sm bg-[var(--ink-charcoal)] p-3 text-xs text-[var(--bg-parchment)]">
             <p className="font-mono text-[10px] font-medium text-[var(--accent-secondary)]">
               Static migration preview ({diffState.runtimeVerificationStatus})
             </p>
             {diffState.diffPreview ? (
               <pre
                 aria-label="Static migration unified diff"
-                className="mt-2 overflow-x-auto font-mono text-[10.5px] leading-relaxed"
+                className="no-scrollbar mt-2 overflow-x-auto font-mono text-[10.5px] leading-relaxed"
               >
                 {diffState.diffPreview.unifiedDiff.split("\n").map((line, i) => {
                   const tone = line.startsWith("+") && !line.startsWith("+++")
@@ -282,9 +285,24 @@ export function SeanceDrawer({
                   "No automated patch recipe is registered for this package yet. Review the recommended migration target above."}
               </p>
             )}
-            <p className="mt-2.5 border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--bg-parchment)]">
-              npm run exorcise -- --manifest pulsecrypt-manifest-{pkg.name.replace(/[^a-z0-9-_]/gi, "_")}.json --target ./your-repo
-            </p>
+            <div className="mt-2.5 flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2.5 py-1.5">
+              <p className="no-scrollbar flex-1 overflow-x-auto whitespace-nowrap font-mono text-[10px] text-[var(--bg-parchment)]">
+                npm run exorcise -- --manifest pulsecrypt-manifest-{pkg.name.replace(/[^a-z0-9-_]/gi, "_")}.json --target ./your-repo
+              </p>
+              <button
+                type="button"
+                aria-label={copiedCmd ? "Copied command" : "Copy command"}
+                onClick={() => {
+                  const cmd = `npm run exorcise -- --manifest pulsecrypt-manifest-${pkg.name.replace(/[^a-z0-9-_]/gi, "_")}.json --target ./your-repo`;
+                  void navigator.clipboard?.writeText(cmd);
+                  setCopiedCmd(true);
+                  setTimeout(() => setCopiedCmd(false), 1800);
+                }}
+                className="shrink-0 rounded-sm p-1 text-[var(--text-muted)] transition-colors hover:text-[var(--accent-secondary)]"
+              >
+                {copiedCmd ? <Check className="h-3.5 w-3.5 text-[#72E3AD]" /> : <Copy className="h-3.5 w-3.5" />}
+              </button>
+            </div>
             <p className="mt-1.5 text-[10px] text-[var(--text-muted)]">{diffState.note}</p>
           </div>
         )}

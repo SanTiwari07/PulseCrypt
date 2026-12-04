@@ -79,7 +79,7 @@ export function ManifestDropzone({
               type="button"
               disabled={isScanning}
               onClick={() => inputRef.current?.click()}
-              className="rounded-sm bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-[var(--text-ink)] transition-colors hover:bg-[var(--state-hover)] disabled:opacity-50"
+              className="rounded-sm bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-[var(--text-ink)] transition-all duration-150 hover:bg-[var(--state-hover)] active:scale-[0.98] disabled:opacity-50"
             >
               Scan dependencies
             </button>
@@ -95,7 +95,7 @@ export function ManifestDropzone({
         </div>
 
         {showPaste && (
-          <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
+          <div className="animate-hero-rise mt-4 border-t border-[var(--border-subtle)] pt-3">
             <label htmlFor="manifest-paste" className="block text-xs font-medium text-[var(--text-muted)]">
               Paste raw manifest contents
             </label>
@@ -105,14 +105,14 @@ export function ManifestDropzone({
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder='{"name":"my-app","lockfileVersion":3,"packages":{...}}'
-              className="mt-1.5 w-full rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60"
+              className="no-scrollbar mt-1.5 w-full rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60"
             />
             <div className="mt-2.5 flex justify-end">
               <button
                 type="button"
                 disabled={isScanning || !pastedText.trim()}
                 onClick={() => onScanRawManifest(pastedText, "pasted-manifest.json")}
-                className="rounded-sm bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-bold text-[var(--text-ink)] hover:bg-[var(--state-hover)] disabled:opacity-50"
+                className="rounded-sm bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-bold text-[var(--text-ink)] transition-all duration-150 hover:bg-[var(--state-hover)] active:scale-[0.98] disabled:opacity-50"
               >
                 Analyze pasted manifest
               </button>
@@ -127,7 +127,7 @@ export function ManifestDropzone({
           type="button"
           disabled={isScanning}
           onClick={() => onScanFixture("express-legacy")}
-          className="rounded-sm border border-[var(--accent-secondary)] px-4 py-2 text-xs font-semibold text-[var(--accent-secondary)] transition-colors hover:bg-[var(--accent-secondary)] hover:text-[var(--text-ink)] disabled:opacity-50"
+          className="rounded-sm border border-[var(--accent-secondary)] px-4 py-2 text-xs font-semibold text-[var(--accent-secondary)] transition-all duration-150 hover:bg-[var(--accent-secondary)] hover:text-[var(--text-ink)] active:scale-[0.98] disabled:opacity-50"
         >
           {isScanning ? "Inspecting registries..." : "Explore the demo"}
         </button>

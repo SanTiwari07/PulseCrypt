@@ -1,12 +1,24 @@
 @keyframes firefly-drift {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate(0px, 0px) scale(0.96);
     opacity: 0.45;
   }
   50% {
-    transform: translateY(-6px);
-    opacity: 0.9;
+    transform: translate(2px, -7px) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes moon-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(1.028);
+    opacity: 0.86;
   }
 }
 
@@ -17,17 +29,95 @@
     opacity: 0.65;
   }
   50% {
-    transform: scale(1.03);
-    opacity: 0.95;
+    transform: scale(1.045);
+    opacity: 0.98;
+  }
+}
+
+@keyframes bat-glide {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(5px, -3px);
+  }
+}
+
+@keyframes owl-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes stone-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes dossier-enter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
   }
 }
 
 .animate-firefly {
-  animation: firefly-drift 7s ease-in-out infinite;
+  animation: firefly-drift 6.5s ease-in-out infinite;
+}
+
+.animate-moon-breathe {
+  animation: moon-breathe 8s ease-in-out infinite;
 }
 
 .animate-moon-pulse {
-  animation: moon-pulse 1.6s ease-in-out infinite;
+  animation: moon-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-bat-glide {
+  animation: bat-glide 6s ease-in-out infinite;
+}
+
+.animate-owl-blink {
+  animation: owl-blink 7s ease-in-out infinite;
+}
+
+.animate-hero-rise {
+  animation: hero-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stone-reveal {
+  animation: stone-reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-dossier-enter {
+  animation: dossier-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolean }) {
   return (
-    <div className="relative mx-auto w-full max-w-[540px] select-none">
+    <div className="animate-hero-rise relative mx-auto w-full max-w-[540px] select-none" style={{ animationDelay: "120ms" }}>
       <svg
         viewBox="0 0 540 420"
         fill="none"
@@ -22,9 +22,18 @@ export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolea
           r="116"
           fill="#EE7210"
           opacity="0.72"
-          className={isScanning ? "animate-moon-pulse origin-[396px_252px]" : ""}
+          style={{ transformOrigin: "396px 252px" }}
+          className={isScanning ? "animate-moon-pulse" : "animate-moon-breathe"}
         />
-        <circle cx="396" cy="252" r="94" fill="#F28522" opacity="0.68" />
+        <circle
+          cx="396"
+          cy="252"
+          r="94"
+          fill="#F28522"
+          opacity="0.68"
+          style={{ transformOrigin: "396px 252px", animationDelay: "-2.5s" }}
+          className={isScanning ? "animate-moon-pulse" : "animate-moon-breathe"}
+        />
 
         {/* Parchment harvest moon */}
         <circle cx="396" cy="252" r="72" fill="#FEEDCD" />
@@ -42,18 +51,24 @@ export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolea
         <circle cx="386" cy="284" r="14" fill="#F5D59E" opacity="0.52" />
         <circle cx="436" cy="288" r="7" fill="#F5D59E" opacity="0.48" />
 
-        {/* Distant soaring bats */}
+        {/* Distant soaring bats with gentle asynchronous glide */}
         <path
           d="M234 128C240 120 248 122 252 127C256 120 266 120 270 128C262 129 258 134 252 138C246 134 241 129 234 128Z"
           fill="#1B1615"
+          className="animate-bat-glide"
+          style={{ animationDuration: "6.2s", animationDelay: "-1.1s" }}
         />
         <path
           d="M342 152C346 146 352 147 355 151C358 146 365 146 368 152C362 153 359 156 355 159C351 156 347 153 342 152Z"
           fill="#1B1615"
+          className="animate-bat-glide"
+          style={{ animationDuration: "5.4s", animationDelay: "-3.4s" }}
         />
         <path
           d="M286 168C289 164 293 165 295 167C297 164 301 164 304 168C300 168 298 171 295 173C292 171 290 168 286 168Z"
           fill="#1B1615"
+          className="animate-bat-glide"
+          style={{ animationDuration: "7.1s", animationDelay: "-2.2s" }}
         />
 
         {/* Sweeping gnarled tree limb & fine twigs */}
@@ -98,11 +113,13 @@ export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolea
           {/* Prominent ear tufts */}
           <path d="M16 26L8 6L26 20Z" fill="#1B1615" />
           <path d="M56 26L64 6L46 20Z" fill="#1B1615" />
-          {/* Intense marigold eyes & hooked beak */}
-          <circle cx="26" cy="34" r="6.5" fill="#FFCE34" />
-          <circle cx="46" cy="34" r="6.5" fill="#FFCE34" />
-          <circle cx="26" cy="34" r="3" fill="#1B1615" />
-          <circle cx="46" cy="34" r="3" fill="#1B1615" />
+          {/* Intense marigold eyes with subtle periodic blink */}
+          <g className="animate-owl-blink" style={{ transformOrigin: "36px 34px" }}>
+            <circle cx="26" cy="34" r="6.5" fill="#FFCE34" />
+            <circle cx="46" cy="34" r="6.5" fill="#FFCE34" />
+            <circle cx="26" cy="34" r="3" fill="#1B1615" />
+            <circle cx="46" cy="34" r="3" fill="#1B1615" />
+          </g>
           <path d="M32 40L40 40L36 50Z" fill="#E95D06" />
           {/* Talons gripping oak branch */}
           <path
@@ -122,14 +139,14 @@ export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolea
         <rect x="444" y="346" width="22" height="36" rx="9" fill="#191514" />
         <rect x="474" y="358" width="16" height="24" rx="4" fill="#191514" />
 
-        {/* Organic candlelight bokeh dots matching poster */}
-        <circle cx="72" cy="110" r="10" fill="#FFCE34" opacity="0.92" className="animate-firefly" />
-        <circle cx="132" cy="72" r="5.5" fill="#EBB435" opacity="0.85" className="animate-firefly" />
-        <circle cx="96" cy="176" r="7" fill="#FFCE34" opacity="0.85" className="animate-firefly" />
-        <circle cx="424" cy="56" r="7" fill="#FFCE34" opacity="0.92" className="animate-firefly" />
-        <circle cx="476" cy="86" r="5" fill="#EBB435" opacity="0.82" className="animate-firefly" />
-        <circle cx="52" cy="328" r="7.5" fill="#EBB435" opacity="0.86" className="animate-firefly" />
-        <circle cx="116" cy="348" r="4.5" fill="#FFCE34" opacity="0.8" className="animate-firefly" />
+        {/* Organic candlelight bokeh dots drifting independently */}
+        <circle cx="72" cy="110" r="10" fill="#FFCE34" opacity="0.92" className="animate-firefly" style={{ animationDuration: "5.8s", animationDelay: "-0.7s" }} />
+        <circle cx="132" cy="72" r="5.5" fill="#EBB435" opacity="0.85" className="animate-firefly" style={{ animationDuration: "7.2s", animationDelay: "-3.1s" }} />
+        <circle cx="96" cy="176" r="7" fill="#FFCE34" opacity="0.85" className="animate-firefly" style={{ animationDuration: "6.4s", animationDelay: "-1.9s" }} />
+        <circle cx="424" cy="56" r="7" fill="#FFCE34" opacity="0.92" className="animate-firefly" style={{ animationDuration: "7.8s", animationDelay: "-4.2s" }} />
+        <circle cx="476" cy="86" r="5" fill="#EBB435" opacity="0.82" className="animate-firefly" style={{ animationDuration: "5.4s", animationDelay: "-2.4s" }} />
+        <circle cx="52" cy="328" r="7.5" fill="#EBB435" opacity="0.86" className="animate-firefly" style={{ animationDuration: "6.9s", animationDelay: "-0.3s" }} />
+        <circle cx="116" cy="348" r="4.5" fill="#FFCE34" opacity="0.8" className="animate-firefly" style={{ animationDuration: "8.1s", animationDelay: "-5.0s" }} />
       </svg>
     </div>
   );

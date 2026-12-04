@@ -88,7 +88,7 @@ export function PulseCryptApp() {
         {/* Night Stage: Asymmetric Storybook Hero + Field Intake */}
         <section className="mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-8 px-5 pb-12 pt-8 md:px-8 md:pb-16 md:pt-12 lg:grid-cols-12">
           {/* Show compact visual focal owl right at top on mobile too, or crisp hierarchy */}
-          <div className="order-2 lg:order-1 lg:col-span-7">
+          <div className="animate-hero-rise order-2 lg:order-1 lg:col-span-7">
             <h1 className="text-[2.6rem] leading-[1.06] text-[var(--text-primary)] sm:text-5xl lg:text-[3.85rem]">
               Every dependency has a dark side.
             </h1>
@@ -270,7 +270,7 @@ export function PulseCryptApp() {
 
               <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-3">
                 {/* Specimen 1 */}
-                <article className="border-t-2 border-[var(--state-oxblood)] pt-4">
+                <article className="animate-hero-rise border-t-2 border-[var(--state-oxblood)] pt-4" style={{ animationDelay: "60ms" }}>
                   <svg viewBox="0 0 48 48" className="mb-3 h-10 w-10" aria-hidden="true">
                     <path
                       d="M8 14 L24 4 L40 14 L42 44 L6 44 Z"
@@ -289,7 +289,7 @@ export function PulseCryptApp() {
                 </article>
 
                 {/* Specimen 2 */}
-                <article className="border-t-2 border-[var(--accent-primary)] pt-4">
+                <article className="animate-hero-rise border-t-2 border-[var(--accent-primary)] pt-4" style={{ animationDelay: "140ms" }}>
                   <svg viewBox="0 0 48 48" className="mb-3 h-10 w-10" aria-hidden="true">
                     <path
                       d="M11 8 H37 L42 16 V44 H6 V16 Z"
@@ -308,7 +308,7 @@ export function PulseCryptApp() {
                 </article>
 
                 {/* Specimen 3 */}
-                <article className="border-t-2 border-[var(--state-moss)] pt-4">
+                <article className="animate-hero-rise border-t-2 border-[var(--state-moss)] pt-4" style={{ animationDelay: "220ms" }}>
                   <svg viewBox="0 0 48 48" className="mb-3 h-10 w-10" aria-hidden="true">
                     <path
                       d="M9 18 C9 6 39 6 39 18 L40 44 H8 Z"

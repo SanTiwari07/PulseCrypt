@@ -52,10 +52,11 @@ export function CryptCanvas({
             </span>
           </div>
           <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {directNodes.map((pkg) => (
+            {directNodes.map((pkg, idx) => (
               <TombstoneNode
                 key={pkg.id}
                 pkg={pkg}
+                index={idx}
                 isSelected={pkg.id === selectedId}
                 onSelect={onSelect}
               />
@@ -72,10 +73,11 @@ export function CryptCanvas({
             </h3>
           </div>
           <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {transitiveNodes.map((pkg) => (
+            {transitiveNodes.map((pkg, idx) => (
               <TombstoneNode
                 key={pkg.id}
                 pkg={pkg}
+                index={directNodes.length + idx}
                 isSelected={pkg.id === selectedId}
                 onSelect={onSelect}
               />

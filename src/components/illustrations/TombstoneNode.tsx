@@ -83,16 +83,19 @@ const CATEGORY_SPEC: Record<
 export function TombstoneNode({
   pkg,
   isSelected,
+  index = 0,
   onSelect,
 }: {
   pkg: AnalyzedPackage;
   isSelected: boolean;
+  index?: number;
   onSelect: (pkg: AnalyzedPackage) => void;
 }) {
   const cfg = CATEGORY_SPEC[pkg.category];
   // Scale monument vertical stature from 158px to 204px using reverse dependents
   const extraHeight = Math.min(pkg.dependentCount, 5) * 9;
   const minHeightPx = 160 + extraHeight;
+  const revealDelay = `${Math.min(index, 8) * 45}ms`;
 
   return (
     <button
@@ -100,9 +103,11 @@ export function TombstoneNode({
       onClick={() => onSelect(pkg)}
       aria-pressed={isSelected}
       aria-label={`${pkg.name} version ${pkg.resolvedVersion ?? pkg.declaredRange ?? "unknown"}, risk score ${pkg.riskScore} of 100, status ${pkg.category}`}
-      style={{ minHeight: `${minHeightPx}px` }}
-      className={`group relative flex w-full flex-col justify-between px-4 pb-3.5 pt-10 text-left transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[var(--accent-secondary)] ${
-        isSelected ? "-translate-y-1" : ""
+      style={{ minHeight: `${minHeightPx}px`, animationDelay: revealDelay }}
+      className={`animate-stone-reveal group relative flex w-full flex-col justify-between px-4 pb-3.5 pt-10 text-left transition-all duration-200 ease-out hover:-translate-y-1.5 hover:drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-[var(--accent-secondary)] ${
+        isSelected
+          ? "-translate-y-1 drop-shadow-[0_10px_18px_rgba(233,93,6,0.24)]"
+          : ""
       }`}
     >
       {/* Hand-drawn monument SVG silhouette backdrop */}
