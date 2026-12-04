@@ -12,7 +12,7 @@ PulseCrypt separates deterministic dependency intelligence in the web applicatio
 2. **Live Telemetry Enrichment (`src/server/services/`)**
    - Fetches batch advisory matches from `https://api.osv.dev/v1/querybatch`.
    - Fetches package freshness, npm deprecation messages, lifecycle hooks (`preinstall`, `install`, `postinstall`), and maintainer sets across releases from `https://registry.npmjs.org/`.
-   - Queries `https://api.deps.dev/v3/` for OpenSSF Scorecard metrics (`Maintained` score).
+   - Queries `https://api.deps.dev/v3alpha` (`versionbatch` and `projectbatch`) for OpenSSF Scorecard metrics (`Maintained` score).
    - Enforces domain allowlisting (`src/lib/security/allowlist.ts`) and bounded timeouts.
    - Falls back cleanly to a verified cached calibration snapshot when an explicit fixture fails upstream, and labels unverified custom packages `unavailable` rather than safe.
 

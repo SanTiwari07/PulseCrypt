@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" fill="none">
+  <rect width="1120" height="430" rx="10" fill="#1B1615"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="428.5" rx="9.25" stroke="#3B322C" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600">PulseCrypt System Architecture</text>
+  <text x="36" y="64" fill="#A89886" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Private manifest parsing, allowlisted registry enrichment, deterministic scoring, and static diff handoff</text>
+  <line x1="36" y1="80" x2="1084" y2="80" stroke="#322B26" stroke-width="1"/>
+
+  <!-- Column 1: Client Input & Validation -->
+  <rect x="36" y="108" width="210" height="196" rx="6" fill="#221E1D" stroke="#4D423A" stroke-width="1.5"/>
+  <text x="54" y="136" fill="#FFCE34" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">01. MANIFEST INPUT</text>
+  <text x="54" y="162" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Next.js 15 Frontend</text>
+  <text x="54" y="186" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">package-lock.json (v1-v3)</text>
+  <text x="54" y="204" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">or package.json (&lt;=5 MB)</text>
+  <rect x="54" y="224" width="174" height="28" rx="4" fill="#171312" stroke="#3B322C"/>
+  <text x="64" y="242" fill="#FEEDCD" font-family="ui-monospace, Consolas, monospace" font-size="11.5">POST /api/scan (Zod)</text>
+  <text x="54" y="282" fill="#A89886" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Names and versions only</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M246 206H288" stroke="#E95D06" stroke-width="1.8"/>
+  <polygon points="288,201 296,206 288,211" fill="#E95D06"/>
+
+  <!-- Column 2: Upstream Intelligence -->
+  <rect x="296" y="108" width="248" height="196" rx="6" fill="#221E1D" stroke="#4D423A" stroke-width="1.5"/>
+  <text x="314" y="136" fill="#FFCE34" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">02. TELEMETRY ENRICHER</text>
+  <text x="314" y="162" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Allowlisted Upstream APIs</text>
+
+  <rect x="314" y="176" width="212" height="28" rx="4" fill="#171312" stroke="#3B322C"/>
+  <text x="324" y="194" fill="#FEEDCD" font-family="ui-monospace, Consolas, monospace" font-size="11.5">api.osv.dev/v1/querybatch</text>
+
+  <rect x="314" y="210" width="212" height="28" rx="4" fill="#171312" stroke="#3B322C"/>
+  <text x="324" y="228" fill="#FEEDCD" font-family="ui-monospace, Consolas, monospace" font-size="11.5">registry.npmjs.org (30 cap)</text>
+
+  <rect x="314" y="244" width="212" height="28" rx="4" fill="#171312" stroke="#3B322C"/>
+  <text x="324" y="262" fill="#FEEDCD" font-family="ui-monospace, Consolas, monospace" font-size="11.5">api.deps.dev/v3alpha</text>
+
+  <text x="314" y="290" fill="#A89886" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">TTL cache + explicit unavailable state</text>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M544 206H586" stroke="#E95D06" stroke-width="1.8"/>
+  <polygon points="586,201 594,206 586,211" fill="#E95D06"/>
+
+  <!-- Column 3: Deterministic Engine -->
+  <rect x="594" y="108" width="230" height="196" rx="6" fill="#221E1D" stroke="#E95D06" stroke-width="1.5"/>
+  <text x="612" y="136" fill="#FFCE34" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">03. RISK ENGINE</text>
+  <text x="612" y="162" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600">scorePackage (0..100)</text>
+  <text x="612" y="186" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Confirmed OSV Advisories</text>
+  <text x="612" y="205" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Deprecation and Staleness</text>
+  <text x="612" y="224" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Maintainer Shift (heuristic)</text>
+  <text x="612" y="243" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Install Scripts and Bot-Mask</text>
+  <text x="612" y="282" fill="#FFCE34" font-family="ui-monospace, Consolas, monospace" font-size="11.5">6 categories, 0 LLM scoring</text>
+
+  <!-- Connector 3 -> 4 -->
+  <path d="M824 206H866" stroke="#5ED39B" stroke-width="1.8"/>
+  <polygon points="866,201 874,206 866,211" fill="#5ED39B"/>
+
+  <!-- Column 4: UI Surfaces & Companion CLI -->
+  <rect x="874" y="108" width="210" height="196" rx="6" fill="#221E1D" stroke="#5ED39B" stroke-width="1.5"/>
+  <text x="892" y="136" fill="#5ED39B" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600">04. EVIDENCE &amp; CLI</text>
+  <text x="892" y="162" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600">Crypt, Ledger, Diff</text>
+  <text x="892" y="186" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">SVG Crypt Map (top 60 nodes)</text>
+  <text x="892" y="205" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Sortable Ledger (all packages)</text>
+  <text x="892" y="224" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">POST /api/remediation preview</text>
+  <rect x="892" y="242" width="174" height="28" rx="4" fill="#171312" stroke="#3B322C"/>
+  <text x="902" y="260" fill="#5ED39B" font-family="ui-monospace, Consolas, monospace" font-size="11">PulseCrypt-Crew-Exorcist</text>
+  <text x="892" y="290" fill="#A89886" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5">Static AST diffs offline</text>
+
+  <!-- Boundary Footer -->
+  <rect x="36" y="330" width="1048" height="68" rx="6" fill="#171312" stroke="#3B322C" stroke-width="1"/>
+  <text x="54" y="357" fill="#FEEDCD" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Security and Scope Boundaries</text>
+  <text x="54" y="380" fill="#C7B6A2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5">Web server never runs untrusted install hooks. Escaped strings only. Runtime test verification runs solely inside Crew Exorcist when Docker is active.</text>
+</svg>
