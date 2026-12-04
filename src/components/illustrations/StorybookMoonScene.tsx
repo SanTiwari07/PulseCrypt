@@ -1,144 +1,135 @@
 export function StorybookMoonScene({ isScanning = false }: { isScanning?: boolean }) {
   return (
-    <div className="relative mx-auto w-full max-w-[460px] select-none">
+    <div className="relative mx-auto w-full max-w-[540px] select-none">
       <svg
-        viewBox="0 0 460 360"
+        viewBox="0 0 540 420"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="h-auto w-full"
         role="img"
-        aria-label="Hand-drawn flat Halloween illustration of an owl perched on a gnarled branch before an orange-ringed parchment moon"
+        aria-label="Hand-drawn Halloween field-guide illustration showing a horned owl perched on a gnarled oak branch in front of a burnt harvest moon, bats, and distant graveyard stones"
       >
-        {/* Warm charcoal background seamlessly grounded into page canvas */}
-        <rect
-          x="0"
-          y="0"
-          width="460"
-          height="360"
-          fill="#221E1D"
-        />
-
-        {/* Organic burnt harvest orange silhouette cloud derived from template palette */}
+        {/* Organic burnt harvest orange sky silhouette anchored cleanly to right hero */}
         <path
-          d="M118 352C88 308 72 260 98 214C122 172 150 172 158 132C166 90 196 58 242 64C282 70 296 96 334 88C374 80 412 108 424 146C435 180 440 192 444 236C446 286 432 328 410 352H118Z"
+          d="M150 388C118 352 84 316 104 268C124 220 154 224 166 172C178 122 208 78 266 72C318 66 336 106 382 96C432 84 476 112 496 164C516 218 528 242 522 302C518 344 504 374 486 392L150 388Z"
           fill="#E95D06"
         />
 
-        {/* Soft storybook foreground silhouette ridge + distant crypt spires */}
-        <path
-          d="M12 356C72 332 138 338 202 346C284 356 358 326 448 348V360H12V356Z"
-          fill="#191514"
-        />
-        <rect x="64" y="322" width="14" height="24" rx="7" fill="#191514" />
-        <rect x="402" y="318" width="16" height="28" rx="8" fill="#191514" />
-
-        {/* Concentric warm orange glow rings around moon */}
+        {/* Concentric harvest orange glow halos framing parchment moon */}
         <circle
-          cx="332"
-          cy="232"
-          r="102"
+          cx="396"
+          cy="252"
+          r="116"
           fill="#EE7210"
           opacity="0.72"
-          className={isScanning ? "animate-moon-pulse origin-[332px_232px]" : ""}
+          className={isScanning ? "animate-moon-pulse origin-[396px_252px]" : ""}
         />
-        <circle cx="332" cy="232" r="84" fill="#F28522" opacity="0.65" />
+        <circle cx="396" cy="252" r="94" fill="#F28522" opacity="0.68" />
 
-        {/* Pale bone parchment moon */}
-        <circle cx="332" cy="232" r="64" fill="#FEEDCD" />
-        {/* Moon surface textures */}
+        {/* Parchment harvest moon */}
+        <circle cx="396" cy="252" r="72" fill="#FEEDCD" />
+        {/* Moon surface textures derived from vintage poster plates */}
         <path
-          d="M312 188C324 196 318 212 302 214C292 215 288 202 296 192C302 186 308 186 312 188Z"
-          fill="#F5D9A8"
+          d="M366 198C382 206 376 226 356 230C342 232 338 216 348 204C355 196 361 195 366 198Z"
+          fill="#F5D59E"
           opacity="0.65"
         />
         <path
-          d="M358 210C374 218 378 242 362 254C348 264 332 250 342 234C348 224 346 212 358 210Z"
-          fill="#F5D9A8"
-          opacity="0.6"
+          d="M424 218C446 230 452 258 432 276C414 290 392 272 406 250C414 238 410 222 424 218Z"
+          fill="#F5D59E"
+          opacity="0.58"
         />
-        <circle cx="322" cy="260" r="11" fill="#F5D9A8" opacity="0.55" />
+        <circle cx="386" cy="284" r="14" fill="#F5D59E" opacity="0.52" />
+        <circle cx="436" cy="288" r="7" fill="#F5D59E" opacity="0.48" />
 
-        {/* Distant bats */}
+        {/* Distant soaring bats */}
         <path
-          d="M214 118C218 112 224 113 226 117C229 112 236 112 239 118C234 118 231 122 227 124C223 122 219 118 214 118Z"
-          fill="#221E1D"
+          d="M234 128C240 120 248 122 252 127C256 120 266 120 270 128C262 129 258 134 252 138C246 134 241 129 234 128Z"
+          fill="#1B1615"
         />
         <path
-          d="M294 142C297 137 302 138 304 141C306 137 311 137 314 142C310 142 307 145 304 147C301 145 298 142 294 142Z"
-          fill="#221E1D"
+          d="M342 152C346 146 352 147 355 151C358 146 365 146 368 152C362 153 359 156 355 159C351 156 347 153 342 152Z"
+          fill="#1B1615"
         />
         <path
-          d="M245 154C247 151 250 151 251 153C253 151 256 151 258 154C255 154 253 156 251 157C249 156 247 154 245 154Z"
-          fill="#221E1D"
-        />
-
-        {/* Gnarled bare tree branch cutting across the moon */}
-        <path
-          d="M95 355C130 326 168 292 204 268C236 247 284 234 316 202C342 176 376 160 412 150"
-          stroke="#221E1D"
-          strokeWidth="12"
-          strokeLinecap="round"
-        />
-        <path
-          d="M158 300C148 265 138 232 146 196M144 242C125 224 114 206 108 186M178 286C198 272 212 252 218 232"
-          stroke="#221E1D"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M262 240C284 262 324 274 366 286M304 254C312 276 314 294 310 310M352 174C366 158 378 144 388 128"
-          stroke="#221E1D"
-          strokeWidth="4.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M146 196C152 178 160 166 170 156M146 196C136 180 128 170 120 164M218 232C225 218 232 206 242 198"
-          stroke="#221E1D"
-          strokeWidth="2.5"
-          strokeLinecap="round"
+          d="M286 168C289 164 293 165 295 167C297 164 301 164 304 168C300 168 298 171 295 173C292 171 290 168 286 168Z"
+          fill="#1B1615"
         />
 
-        {/* Sentinel Owl perched on branch */}
-        <g transform="translate(216, 178)">
-          {/* Tail */}
-          <path d="M20 68L28 90L36 68Z" fill="#1B1615" />
-          {/* Body */}
-          <ellipse cx="28" cy="46" rx="22" ry="27" fill="#221E1D" />
-          {/* Wing */}
+        {/* Sweeping gnarled tree limb & fine twigs */}
+        <path
+          d="M46 392C102 362 156 322 212 292C262 264 328 248 378 210C412 184 446 168 482 156"
+          stroke="#1B1615"
+          strokeWidth="15"
+          strokeLinecap="round"
+        />
+        <path
+          d="M174 316C162 272 148 234 160 190M158 248C132 224 120 202 112 178M198 298C222 280 242 256 250 232"
+          stroke="#1B1615"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M312 252C342 278 394 292 448 308M364 270C374 296 376 318 370 338M422 180C440 162 454 146 468 128"
+          stroke="#1B1615"
+          strokeWidth="5.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M160 190C168 170 178 154 190 144M160 190C148 170 138 158 126 150M250 232C260 214 268 200 282 192M448 308C466 318 478 326 488 334"
+          stroke="#1B1615"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        {/* Sentinel Horned Owl perched boldly on branch */}
+        <g transform="translate(248, 174)">
+          <path d="M26 84L36 112L46 84Z" fill="#161110" />
+          <ellipse cx="36" cy="56" rx="28" ry="34" fill="#1B1615" />
+          {/* Feather breast highlights */}
           <path
-            d="M8 38C6 56 14 70 22 72C24 58 20 44 8 38Z"
-            fill="#191514"
-          />
-          <path
-            d="M48 38C50 56 42 70 34 72C32 58 36 44 48 38Z"
-            fill="#191514"
-          />
-          {/* Ear tufts */}
-          <path d="M12 22L8 8L20 18Z" fill="#221E1D" />
-          <path d="M44 22L48 8L36 18Z" fill="#221E1D" />
-          {/* Owl eyes & beak */}
-          <circle cx="20" cy="27" r="5" fill="#FFCE34" />
-          <circle cx="36" cy="27" r="5" fill="#FFCE34" />
-          <circle cx="20" cy="27" r="2.2" fill="#1B1615" />
-          <circle cx="36" cy="27" r="2.2" fill="#1B1615" />
-          <path d="M25 32L31 32L28 39Z" fill="#E95D06" />
-          {/* Talons gripping branch */}
-          <path
-            d="M17 69V75M21 69V75M35 69V75M39 69V75"
-            stroke="#FFCE34"
+            d="M24 48C28 52 32 52 36 48M36 48C40 52 44 52 48 48M26 60C30 64 34 64 38 60M34 60C38 64 42 64 46 60"
+            stroke="#51463E"
             strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path d="M10 46C8 68 18 86 28 88C30 70 24 54 10 46Z" fill="#161110" />
+          <path d="M62 46C64 68 54 86 44 88C42 70 48 54 62 46Z" fill="#161110" />
+          {/* Prominent ear tufts */}
+          <path d="M16 26L8 6L26 20Z" fill="#1B1615" />
+          <path d="M56 26L64 6L46 20Z" fill="#1B1615" />
+          {/* Intense marigold eyes & hooked beak */}
+          <circle cx="26" cy="34" r="6.5" fill="#FFCE34" />
+          <circle cx="46" cy="34" r="6.5" fill="#FFCE34" />
+          <circle cx="26" cy="34" r="3" fill="#1B1615" />
+          <circle cx="46" cy="34" r="3" fill="#1B1615" />
+          <path d="M32 40L40 40L36 50Z" fill="#E95D06" />
+          {/* Talons gripping oak branch */}
+          <path
+            d="M21 86V94M26 86V94M46 86V94M51 86V94"
+            stroke="#FFCE34"
+            strokeWidth="2.5"
             strokeLinecap="round"
           />
         </g>
 
-        {/* Candlelight marigold firefly circles */}
-        <circle cx="64" cy="96" r="8" fill="#FFCE34" className="animate-firefly" />
-        <circle cx="116" cy="68" r="5" fill="#EBB435" className="animate-firefly" />
-        <circle cx="88" cy="146" r="6" fill="#FFCE34" className="animate-firefly" />
-        <circle cx="352" cy="54" r="6" fill="#FFCE34" className="animate-firefly" />
-        <circle cx="394" cy="76" r="4.5" fill="#EBB435" className="animate-firefly" />
-        <circle cx="48" cy="296" r="6" fill="#EBB435" className="animate-firefly" />
-        <circle cx="96" cy="312" r="4" fill="#FFCE34" className="animate-firefly" />
+        {/* Ground ridge silhouette anchored by distant crypt obelisk & slab */}
+        <path
+          d="M12 396C96 368 186 376 264 386C348 396 428 364 528 388V420H12V396Z"
+          fill="#191514"
+        />
+        <polygon points="86,382 96,336 106,382" fill="#191514" />
+        <rect x="444" y="346" width="22" height="36" rx="9" fill="#191514" />
+        <rect x="474" y="358" width="16" height="24" rx="4" fill="#191514" />
+
+        {/* Organic candlelight bokeh dots matching poster */}
+        <circle cx="72" cy="110" r="10" fill="#FFCE34" opacity="0.92" className="animate-firefly" />
+        <circle cx="132" cy="72" r="5.5" fill="#EBB435" opacity="0.85" className="animate-firefly" />
+        <circle cx="96" cy="176" r="7" fill="#FFCE34" opacity="0.85" className="animate-firefly" />
+        <circle cx="424" cy="56" r="7" fill="#FFCE34" opacity="0.92" className="animate-firefly" />
+        <circle cx="476" cy="86" r="5" fill="#EBB435" opacity="0.82" className="animate-firefly" />
+        <circle cx="52" cy="328" r="7.5" fill="#EBB435" opacity="0.86" className="animate-firefly" />
+        <circle cx="116" cy="348" r="4.5" fill="#FFCE34" opacity="0.8" className="animate-firefly" />
       </svg>
     </div>
   );

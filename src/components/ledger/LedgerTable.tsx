@@ -7,12 +7,12 @@ import type { AnalyzedPackage, RiskCategory } from "@/types/scan";
 type SortKey = "riskScore" | "name" | "dependentCount";
 
 const CATEGORY_TEXT_CLASS: Record<RiskCategory, string> = {
-  Cursed: "text-[#FF6B5E]",
-  Possessed: "text-[#FF8533]",
+  Cursed: "text-[#FF7A6E]",
+  Possessed: "text-[#FF8C42]",
   Zombie: "text-[#FFCE34]",
-  "Bot-Masked": "text-[#B8AA99]",
+  "Bot-Masked": "text-[#BFB1A0]",
   Unknown: "text-[var(--text-muted)]",
-  Healthy: "text-[#62C595]",
+  Healthy: "text-[#5CE0A0]",
 };
 
 export function LedgerTable({
@@ -46,43 +46,43 @@ export function LedgerTable({
   };
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-crypt)]">
+    <div className="overflow-x-auto rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)]">
       <table className="w-full border-collapse text-left text-xs">
         <thead>
-          <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-[family-name:var(--font-montserrat)] uppercase tracking-wider text-[var(--text-muted)]">
-            <th className="px-3 py-2.5">
+          <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-semibold text-[var(--text-muted)]">
+            <th className="px-3.5 py-3">
               <button
                 type="button"
                 onClick={() => toggleSort("name")}
-                className="inline-flex items-center gap-1 hover:text-[var(--accent-secondary)]"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--accent-secondary)]"
               >
                 Package <ArrowDownUp className="h-3 w-3" />
               </button>
             </th>
-            <th className="px-3 py-2.5">Version</th>
-            <th className="px-3 py-2.5">Category</th>
-            <th className="px-3 py-2.5">
+            <th className="px-3.5 py-3">Version</th>
+            <th className="px-3.5 py-3">Classification</th>
+            <th className="px-3.5 py-3">
               <button
                 type="button"
                 onClick={() => toggleSort("riskScore")}
-                className="inline-flex items-center gap-1 hover:text-[var(--accent-secondary)]"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--accent-secondary)]"
               >
-                Risk <ArrowDownUp className="h-3 w-3" />
+                Risk score <ArrowDownUp className="h-3 w-3" />
               </button>
             </th>
-            <th className="px-3 py-2.5">
+            <th className="px-3.5 py-3">
               <button
                 type="button"
                 onClick={() => toggleSort("dependentCount")}
-                className="inline-flex items-center gap-1 hover:text-[var(--accent-secondary)]"
+                className="inline-flex items-center gap-1.5 hover:text-[var(--accent-secondary)]"
               >
                 Dependents <ArrowDownUp className="h-3 w-3" />
               </button>
             </th>
-            <th className="px-3 py-2.5">Telemetry</th>
+            <th className="px-3.5 py-3">Telemetry</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-[var(--border-subtle)]">
+        <tbody className="divide-y divide-[var(--border-subtle)]/70">
           {sorted.map((pkg) => {
             const isSel = pkg.id === selectedId;
             return (
@@ -93,35 +93,35 @@ export function LedgerTable({
                   isSel ? "bg-[#352C28]" : ""
                 }`}
               >
-                <td className="px-3 py-2.5 font-mono font-medium text-[var(--text-primary)]">
+                <td className="px-3.5 py-2.5 font-mono font-medium text-[var(--text-primary)]">
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelect(pkg);
                     }}
-                    className="text-left underline decoration-[var(--border-subtle)] underline-offset-2 hover:text-[var(--accent-secondary)]"
+                    className="text-left underline decoration-[var(--border-subtle)] underline-offset-4 hover:text-[var(--accent-secondary)]"
                   >
                     {pkg.name}
                   </button>
                 </td>
-                <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
+                <td className="px-3.5 py-2.5 font-mono text-[var(--text-muted)]">
                   {pkg.resolvedVersion
                     ? `v${pkg.resolvedVersion}`
                     : pkg.declaredRange
                     ? `range ${pkg.declaredRange}`
                     : "unknown"}
                 </td>
-                <td className={`px-3 py-2.5 font-mono font-semibold ${CATEGORY_TEXT_CLASS[pkg.category]}`}>
+                <td className={`px-3.5 py-2.5 font-mono font-semibold ${CATEGORY_TEXT_CLASS[pkg.category]}`}>
                   {pkg.category}
                 </td>
-                <td className="px-3 py-2.5 font-mono font-bold text-[var(--text-primary)]">
+                <td className="px-3.5 py-2.5 font-mono font-medium text-[var(--text-primary)]">
                   {pkg.riskScore}/100
                 </td>
-                <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
+                <td className="px-3.5 py-2.5 font-mono text-[var(--text-muted)]">
                   {pkg.dependentCount} ({pkg.isDirect ? "Direct" : "Transitive"})
                 </td>
-                <td className="px-3 py-2.5 font-mono text-[var(--text-muted)]">
+                <td className="px-3.5 py-2.5 font-mono text-[var(--text-muted)]">
                   {pkg.telemetryAvailability}
                 </td>
               </tr>

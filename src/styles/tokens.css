@@ -1,20 +1,33 @@
 :root {
+  /* Night & Crypt Surfaces */
   --bg-primary: #221e1d;
-  --bg-secondary: #2d2725;
+  --bg-secondary: #2b2523;
   --bg-crypt: #191514;
+
+  /* Archival Vellum & Ink */
   --bg-parchment: #feedcd;
+  --bg-vellum: #f4dfb8;
+  --bg-vellum-soft: #f7e8ca;
+  --ink-charcoal: #1b1615;
+  --ink-sepia: #5c4b3f;
+  --border-vellum: rgba(27, 22, 21, 0.16);
+
+  /* Signal & Poster Accents */
   --accent-primary: #e95d06;
   --accent-secondary: #ffce34;
   --text-primary: #feedcd;
-  --text-muted: #b8aa99;
+  --text-muted: #bfb1a0;
   --text-ink: #1b1615;
-  --border-subtle: #51463e;
+  --border-subtle: #473c36;
   --state-hover: #d14f00;
-  --state-error: #d94436;
+  --state-error: #c83e32;
+  --state-oxblood: #9d120d;
   --state-success: #4e9a76;
-  --state-warning: #ffce34;
+  --state-moss: #285d44;
+  --state-warning: #d99b18;
+
+  /* Self-hosted Fontsource Families */
   --font-berkshire: "Berkshire Swash";
-  --font-montserrat: "Montserrat";
   --font-raleway: "Raleway";
   --font-jetbrains-mono: "JetBrains Mono";
 }

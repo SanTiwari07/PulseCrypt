@@ -1,50 +1,82 @@
 import type { AnalyzedPackage, RiskCategory } from "@/types/scan";
 
-const CATEGORY_STYLE: Record<
+const CATEGORY_SPEC: Record<
   RiskCategory,
-  { stroke: string; badgeBg: string; badgeText: string; symbol: string; cracks: number }
+  {
+    stroke: string;
+    fill: string;
+    badgeBg: string;
+    badgeText: string;
+    symbol: string;
+    silhouettePath: string;
+    accentPath?: string;
+    rivets?: Array<[number, number]>;
+    isDashed?: boolean;
+  }
 > = {
   Cursed: {
     stroke: "#D94436",
+    fill: "#2A1F1E",
     badgeBg: "#D94436",
     badgeText: "#FEEDCD",
     symbol: "CVE",
-    cracks: 3,
+    // Pointed fractured obelisk: entire rectangular text chamber stays safely inside x=3..97, y=20..97
+    silhouettePath: "M3 20 L50 3 L97 20 L97 97 L3 97 Z",
+    accentPath: "M50 5 L45 13 L53 18",
   },
   Possessed: {
     stroke: "#E95D06",
+    fill: "#2D2420",
     badgeBg: "#E95D06",
     badgeText: "#1B1615",
     symbol: "SHIFT",
-    cracks: 2,
+    // Iron-clasped beveled monolith: corners chamfered at top y=6..18, wide base y=18..97
+    silhouettePath: "M12 6 L88 6 L97 18 L97 97 L3 97 L3 18 Z",
+    accentPath: "M24 12 H76",
+    rivets: [
+      [15, 13],
+      [85, 13],
+    ],
   },
   Zombie: {
     stroke: "#FFCE34",
+    fill: "#2A2520",
     badgeBg: "#FFCE34",
     badgeText: "#1B1615",
     symbol: "STALE",
-    cracks: 2,
+    // Tilted weathered slab: slanted top stays above y=18 across entire x=3..97 width
+    silhouettePath: "M3 10 C32 4 68 9 97 18 L97 97 L3 97 Z",
+    accentPath: "M28 11 L24 17 M66 13 L63 18",
   },
   "Bot-Masked": {
-    stroke: "#B8AA99",
+    stroke: "#A89B8C",
+    fill: "#282321",
     badgeBg: "#51463E",
     badgeText: "#FEEDCD",
     symbol: "BOT",
-    cracks: 1,
+    // Clockwork-stepped crown keeping full width from y=16..97
+    silhouettePath: "M18 4 H82 L82 11 H91 V17 H97 V97 H3 V17 H9 V11 H18 Z",
+    accentPath: "M34 10 H66",
   },
   Unknown: {
-    stroke: "#78675C",
+    stroke: "#8C7D6F",
+    fill: "#1E1918",
     badgeBg: "#3D3532",
-    badgeText: "#B8AA99",
+    badgeText: "#FEEDCD",
     symbol: "UNVERIFIED",
-    cracks: 1,
+    // Misted arched silhouette kept safely clear above y=18
+    silhouettePath: "M3 21 C3 4 97 4 97 21 V97 H3 Z",
+    isDashed: true,
   },
   Healthy: {
     stroke: "#4E9A76",
+    fill: "#222925",
     badgeBg: "#4E9A76",
     badgeText: "#1B1615",
     symbol: "OK",
-    cracks: 0,
+    // Classic rounded arch headstone with wide base shoulders
+    silhouettePath: "M3 21 C3 4 97 4 97 21 V97 H3 Z",
+    accentPath: "M22 14 C36 7 64 7 78 14",
   },
 };
 
@@ -57,81 +89,90 @@ export function TombstoneNode({
   isSelected: boolean;
   onSelect: (pkg: AnalyzedPackage) => void;
 }) {
-  const cfg = CATEGORY_STYLE[pkg.category];
-  // Encode blast radius subtly into tombstone height padding
-  const tallClass =
-    pkg.dependentCount >= 3
-      ? "min-h-[146px]"
-      : pkg.dependentCount >= 1
-      ? "min-h-[126px]"
-      : "min-h-[108px]";
+  const cfg = CATEGORY_SPEC[pkg.category];
+  // Scale monument vertical stature from 158px to 204px using reverse dependents
+  const extraHeight = Math.min(pkg.dependentCount, 5) * 9;
+  const minHeightPx = 160 + extraHeight;
 
   return (
     <button
       type="button"
       onClick={() => onSelect(pkg)}
       aria-pressed={isSelected}
-      aria-label={`${pkg.name} version ${pkg.resolvedVersion ?? pkg.declaredRange ?? "unknown"}, risk score ${pkg.riskScore} of 100, category ${pkg.category}`}
-      className={`group relative flex w-full flex-col justify-between rounded-t-[26px] rounded-b-md border-2 bg-[var(--bg-secondary)] p-3 text-left transition-transform duration-150 hover:-translate-y-0.5 ${tallClass} ${
-        isSelected ? "ring-2 ring-[var(--accent-secondary)] ring-offset-2 ring-offset-[var(--bg-crypt)]" : ""
+      aria-label={`${pkg.name} version ${pkg.resolvedVersion ?? pkg.declaredRange ?? "unknown"}, risk score ${pkg.riskScore} of 100, status ${pkg.category}`}
+      style={{ minHeight: `${minHeightPx}px` }}
+      className={`group relative flex w-full flex-col justify-between px-4 pb-3.5 pt-10 text-left transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[var(--accent-secondary)] ${
+        isSelected ? "-translate-y-1" : ""
       }`}
-      style={{
-        borderColor: cfg.stroke,
-        borderStyle: pkg.category === "Unknown" ? "dashed" : "solid",
-      }}
     >
-      {/* Subtle fracture notch lines for aged/risky stones */}
-      {cfg.cracks > 0 && (
-        <svg
-          viewBox="0 0 80 20"
-          className="pointer-events-none absolute right-2 top-1.5 h-4 w-12 opacity-65"
-          aria-hidden="true"
-        >
+      {/* Hand-drawn monument SVG silhouette backdrop */}
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <path
+          d={cfg.silhouettePath}
+          fill={cfg.fill}
+          stroke={isSelected ? "#FFCE34" : cfg.stroke}
+          strokeWidth={isSelected ? "2.6" : "1.8"}
+          strokeDasharray={cfg.isDashed ? "4 3" : undefined}
+          vectorEffect="non-scaling-stroke"
+        />
+        {cfg.accentPath && (
           <path
-            d="M12 0L18 8L14 14L20 19"
-            stroke={cfg.stroke}
-            strokeWidth="1.5"
+            d={cfg.accentPath}
             fill="none"
+            stroke={cfg.stroke}
+            strokeWidth="1.4"
+            opacity="0.75"
+            vectorEffect="non-scaling-stroke"
           />
-          {cfg.cracks >= 2 && (
-            <path
-              d="M46 0L42 7L49 12"
-              stroke={cfg.stroke}
-              strokeWidth="1.3"
-              fill="none"
-            />
-          )}
-        </svg>
-      )}
+        )}
+        {cfg.rivets?.map(([cx, cy]) => (
+          <circle
+            key={`${cx}-${cy}`}
+            cx={cx}
+            cy={cy}
+            r="1.4"
+            fill={cfg.stroke}
+            opacity="0.85"
+          />
+        ))}
+      </svg>
 
-      <div className="flex items-start justify-between gap-2">
+      {/* Top Stone Seal & Risk Numerals (seated inside chamber below SVG crown) */}
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span
-          className="inline-block rounded px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider"
+          className="inline-block rounded-sm px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide"
           style={{ backgroundColor: cfg.badgeBg, color: cfg.badgeText }}
         >
           {cfg.symbol}
         </span>
-        <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+        <span className="font-mono text-sm font-medium text-[var(--text-primary)]">
           {pkg.riskScore}
         </span>
       </div>
 
-      <div className="mt-2">
+      {/* Engraved Package Name & Version */}
+      <div className="relative z-10 my-2">
         <p className="truncate font-mono text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-secondary)]">
           {pkg.name}
         </p>
         <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-muted)]">
           {pkg.resolvedVersion
             ? `v${pkg.resolvedVersion}`
-            : pkg.declaredRange
-            ? `range ${pkg.declaredRange}`
-            : "unknown"}
+            : pkg.declaredRange ?? "unpinned"}
         </p>
       </div>
 
-      <div className="mt-2 flex items-center justify-between border-t border-[var(--border-subtle)] pt-1.5 font-mono text-[10px] text-[var(--text-muted)]">
+      {/* Ground Plinth Metadata */}
+      <div className="relative z-10 flex items-center justify-between border-t border-[var(--border-subtle)]/60 pt-1.5 font-mono text-[10px] text-[var(--text-muted)]">
         <span>{pkg.isDirect ? "Direct" : "Transitive"}</span>
-        <span>{pkg.dependentCount} dep{pkg.dependentCount === 1 ? "" : "s"}</span>
+        <span>
+          {pkg.dependentCount} {pkg.dependentCount === 1 ? "ref" : "refs"}
+        </span>
       </div>
     </button>
   );

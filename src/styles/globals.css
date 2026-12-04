@@ -12,14 +12,14 @@
   }
 
   h1,
-  h2.display-storybook {
+  .font-display {
     font-family: var(--font-berkshire), Georgia, serif;
   }
 
   h2,
   h3,
   h4 {
-    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-family: var(--font-raleway), system-ui, sans-serif;
   }
 
   code,
@@ -32,4 +32,18 @@
     outline: 2px solid var(--accent-secondary);
     outline-offset: 2px;
   }
+}
+
+.parchment-sheet {
+  background-color: var(--bg-vellum);
+  background-image: radial-gradient(rgba(27, 22, 21, 0.045) 1px, transparent 0);
+  background-size: 18px 18px;
+  color: var(--ink-charcoal);
+}
+
+.vellum-dossier {
+  background-color: var(--bg-vellum-soft);
+  background-image: radial-gradient(rgba(27, 22, 21, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+  color: var(--ink-charcoal);
 }

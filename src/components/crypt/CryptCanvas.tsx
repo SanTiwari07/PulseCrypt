@@ -15,44 +15,43 @@ export function CryptCanvas({
 
   if (nodes.length === 0) {
     return (
-      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-10 text-center">
-        <p className="font-[family-name:var(--font-montserrat)] text-sm font-semibold text-[var(--text-primary)]">
-          No dependencies match the active filter.
+      <div className="border-y border-[var(--border-subtle)] bg-[var(--bg-crypt)] px-6 py-12 text-center">
+        <p className="font-display text-xl text-[var(--text-primary)]">
+          No monuments match this specimen filter
         </p>
-        <p className="mt-1 text-xs text-[var(--text-muted)]">
-          Reset filters or clear the search query to inspect all tombstones.
+        <p className="mt-2 text-sm text-[var(--text-muted)]">
+          Reset the category selector or clear your package filter to inspect all dependencies.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-4 md:p-6">
-      {/* Subtle Storybook hillside horizon silhouette */}
+    <div className="relative overflow-hidden rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-5 md:p-7">
+      {/* Subtle subterranean ridge profile */}
       <svg
-        viewBox="0 0 1200 72"
+        viewBox="0 0 1200 64"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-0 h-14 w-full opacity-35"
+        className="pointer-events-none absolute inset-x-0 top-0 h-12 w-full opacity-35"
         aria-hidden="true"
       >
         <path
-          d="M0 54C220 20 420 64 680 34C890 10 1050 48 1200 26V0H0V54Z"
-          fill="#2D2725"
+          d="M0 44C210 18 430 58 700 28C910 8 1060 44 1200 22V0H0V44Z"
+          fill="#2B2523"
         />
       </svg>
 
-      {/* Upper Ridge: Direct Dependencies */}
       {directNodes.length > 0 && (
-        <section aria-label="Direct Dependencies">
-          <div className="relative mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-            <h3 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-[var(--accent-secondary)]">
-              Upper Ridge &middot; Direct Dependencies ({directNodes.length})
+        <section aria-label="Direct dependencies">
+          <div className="relative mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+            <h3 className="text-sm font-semibold text-[var(--accent-secondary)]">
+              Upper ridge, {directNodes.length} direct {directNodes.length === 1 ? "dependency" : "dependencies"}
             </h3>
             <span className="font-mono text-[11px] text-[var(--text-muted)]">
-              Height scales with reverse dependents
+              Stone stature scales with reverse references
             </span>
           </div>
-          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {directNodes.map((pkg) => (
               <TombstoneNode
                 key={pkg.id}
@@ -65,15 +64,14 @@ export function CryptCanvas({
         </section>
       )}
 
-      {/* Lower Crypt: Transitive Dependencies */}
       {transitiveNodes.length > 0 && (
-        <section aria-label="Transitive Dependencies" className="mt-7">
-          <div className="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
-            <h3 className="font-[family-name:var(--font-montserrat)] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              Lower Vault &middot; Transitive Dependencies ({transitiveNodes.length})
+        <section aria-label="Transitive dependencies" className="mt-8">
+          <div className="mb-4 flex items-baseline justify-between border-b border-[var(--border-subtle)] pb-2">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+              Lower vault, {transitiveNodes.length} transitive {transitiveNodes.length === 1 ? "dependency" : "dependencies"}
             </h3>
           </div>
-          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {transitiveNodes.map((pkg) => (
               <TombstoneNode
                 key={pkg.id}
@@ -86,26 +84,26 @@ export function CryptCanvas({
         </section>
       )}
 
-      {/* Explicit Non-Color-Only Visual Encoding Legend */}
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border-subtle)] pt-3 text-[11px] text-[var(--text-muted)]">
-        <span className="font-mono font-bold text-[var(--text-primary)]">Legend:</span>
+      {/* Visual Shape + Category Field Key */}
+      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
+        <span className="font-semibold text-[var(--text-primary)]">Monument key:</span>
         <span>
-          <strong className="text-[#D94436]">CVE</strong> Confirmed OSV Advisory
+          <strong className="text-[#E96256]">CVE</strong> Fractured obelisk
         </span>
         <span>
-          <strong className="text-[#E95D06]">SHIFT</strong> Heuristic MaintainerFlip / InstallScript
+          <strong className="text-[#E95D06]">SHIFT</strong> Iron monolith
         </span>
         <span>
-          <strong className="text-[#FFCE34]">STALE</strong> Dormant &ge;24m or Deprecated
+          <strong className="text-[#FFCE34]">STALE</strong> Weathered slab
         </span>
         <span>
-          <strong className="text-[#B8AA99]">BOT</strong> Bot-Masked Maintenance
+          <strong className="text-[#BFB1A0]">BOT</strong> Clockwork tablet
         </span>
         <span>
-          <strong className="text-[#78675C]">UNVERIFIED</strong> Missing Telemetry (Not Safe)
+          <strong className="text-[#8C7D6F]">UNVERIFIED</strong> Dashed stone
         </span>
         <span>
-          <strong className="text-[#4E9A76]">OK</strong> Healthy &amp; Active
+          <strong className="text-[#58A881]">OK</strong> Intact arch
         </span>
       </div>
     </div>

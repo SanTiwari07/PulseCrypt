@@ -1,6 +1,6 @@
 "use client";
 
-import { FileUp, FlaskConical, Play } from "lucide-react";
+import { FileUp } from "lucide-react";
 import { useRef, useState } from "react";
 import type { FixtureId } from "@/schemas/scan";
 
@@ -19,14 +19,17 @@ export function ManifestDropzone({
   const [isDragging, setIsDragging] = useState(false);
   const [showPaste, setShowPaste] = useState(false);
   const [pastedText, setPastedText] = useState("");
+  const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
 
   const handleFile = async (file: File) => {
+    setSelectedLabel(file.name);
     const text = await file.text();
     onScanRawManifest(text, file.name);
   };
 
   return (
-    <div id="scanner" className="mt-6 space-y-4">
+    <div id="scanner" className="mt-7 space-y-4">
+      {/* Unified Field Intake Strip */}
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -39,9 +42,9 @@ export function ManifestDropzone({
           const file = e.dataTransfer.files?.[0];
           if (file) void handleFile(file);
         }}
-        className={`rounded-lg border-2 border-dashed p-5 transition-colors ${
+        className={`rounded-sm border-l-4 p-4 transition-colors ${
           isDragging
-            ? "border-[var(--accent-secondary)] bg-[#3A312D]"
+            ? "border-[var(--accent-secondary)] bg-[#352C28]"
             : "border-[var(--accent-primary)] bg-[var(--bg-secondary)]"
         }`}
       >
@@ -49,12 +52,14 @@ export function ManifestDropzone({
           <div className="flex items-start gap-3">
             <FileUp className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-secondary)]" />
             <div>
-              <p className="font-[family-name:var(--font-montserrat)] text-sm font-semibold text-[var(--text-primary)]">
-                Drop <code className="text-[var(--accent-secondary)]">package-lock.json</code> or{" "}
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
+                Drop or select <code className="text-[var(--accent-secondary)]">package-lock.json</code> or{" "}
                 <code className="text-[var(--accent-secondary)]">package.json</code>
               </p>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                Only package names and versions are sent to public registries. Private code stays local.
+                {selectedLabel
+                  ? `Selected manifest: ${selectedLabel}. Only package names and versions query public registries.`
+                  : "Private source files remain local. Only package names and versions query public registries."}
               </p>
             </div>
           </div>
@@ -74,25 +79,25 @@ export function ManifestDropzone({
               type="button"
               disabled={isScanning}
               onClick={() => inputRef.current?.click()}
-              className="rounded-md border border-[var(--text-muted)] px-3.5 py-2 font-[family-name:var(--font-montserrat)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-secondary)] disabled:opacity-50"
+              className="rounded-sm bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-[var(--text-ink)] transition-colors hover:bg-[var(--state-hover)] disabled:opacity-50"
             >
-              Choose File
+              Scan dependencies
             </button>
             <button
               type="button"
               disabled={isScanning}
               onClick={() => setShowPaste((v) => !v)}
-              className="rounded-md border border-[var(--border-subtle)] px-3.5 py-2 font-[family-name:var(--font-montserrat)] text-xs font-semibold text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-50"
+              className="border-b border-[var(--border-subtle)] px-2.5 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-secondary)] hover:text-[var(--accent-secondary)] disabled:opacity-50"
             >
-              {showPaste ? "Hide Paste" : "Paste JSON"}
+              {showPaste ? "Hide JSON editor" : "Paste manifest JSON"}
             </button>
           </div>
         </div>
 
         {showPaste && (
           <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
-            <label htmlFor="manifest-paste" className="sr-only">
-              Paste package-lock.json or package.json contents
+            <label htmlFor="manifest-paste" className="block text-xs font-medium text-[var(--text-muted)]">
+              Paste raw manifest contents
             </label>
             <textarea
               id="manifest-paste"
@@ -100,63 +105,60 @@ export function ManifestDropzone({
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder='{"name":"my-app","lockfileVersion":3,"packages":{...}}'
-              className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-2.5 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60"
+              className="mt-1.5 w-full rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-crypt)] p-3 font-mono text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)]/60"
             />
-            <div className="mt-2 flex justify-end">
+            <div className="mt-2.5 flex justify-end">
               <button
                 type="button"
                 disabled={isScanning || !pastedText.trim()}
                 onClick={() => onScanRawManifest(pastedText, "pasted-manifest.json")}
-                className="rounded-md bg-[var(--accent-primary)] px-4 py-1.5 font-[family-name:var(--font-montserrat)] text-xs font-bold text-[var(--text-ink)] hover:bg-[var(--state-hover)] disabled:opacity-50"
+                className="rounded-sm bg-[var(--accent-primary)] px-4 py-1.5 text-xs font-bold text-[var(--text-ink)] hover:bg-[var(--state-hover)] disabled:opacity-50"
               >
-                Scan Pasted Manifest
+                Analyze pasted manifest
               </button>
             </div>
           </div>
         )}
       </div>
 
-      {/* Primary Action & Reproducible Fixtures */}
-      <div className="flex flex-wrap items-center gap-3">
+      {/* Primary Demo Action + Concise Specimen Links */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm">
         <button
           type="button"
           disabled={isScanning}
           onClick={() => onScanFixture("express-legacy")}
-          className="inline-flex items-center gap-2 rounded-md bg-[var(--accent-primary)] px-5 py-2.5 font-[family-name:var(--font-montserrat)] text-sm font-bold text-[var(--text-ink)] hover:bg-[var(--state-hover)] disabled:opacity-60"
+          className="rounded-sm border border-[var(--accent-secondary)] px-4 py-2 text-xs font-semibold text-[var(--accent-secondary)] transition-colors hover:bg-[var(--accent-secondary)] hover:text-[var(--text-ink)] disabled:opacity-50"
         >
-          <Play className="h-4 w-4 fill-current" />
-          {isScanning ? "Scanning Crypt..." : "Scan Legacy Express Demo"}
+          {isScanning ? "Inspecting registries..." : "Explore the demo"}
         </button>
 
         <button
           type="button"
           disabled={isScanning}
           onClick={() => onScanFixture("react-workspace")}
-          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-[family-name:var(--font-montserrat)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-secondary)] disabled:opacity-50"
+          className="text-xs font-medium text-[var(--text-muted)] underline decoration-[var(--border-subtle)] underline-offset-4 hover:text-[var(--text-primary)] disabled:opacity-50"
         >
-          Scan Modern React Sample
+          Modern React sample
         </button>
 
         <button
           type="button"
           disabled={isScanning}
           onClick={() => onScanFixture("mixed-signals-demo")}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-2.5 font-[family-name:var(--font-montserrat)] text-xs font-semibold text-[var(--accent-secondary)] hover:border-[var(--accent-secondary)] disabled:opacity-50"
+          className="text-xs font-medium text-[var(--text-muted)] underline decoration-[var(--border-subtle)] underline-offset-4 hover:text-[var(--accent-secondary)] disabled:opacity-50"
         >
-          <FlaskConical className="h-3.5 w-3.5" />
-          Signal Calibration Fixture (Demo Data)
+          Calibration specimen (all risk states)
         </button>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="rounded-md border border-[var(--state-error)] bg-[#2F1A18] px-4 py-3 text-sm text-[var(--text-primary)]"
+          className="border-l-4 border-[var(--state-error)] bg-[#2F1A18] px-4 py-3 text-sm text-[var(--text-primary)]"
         >
-          <strong className="font-[family-name:var(--font-montserrat)] text-[var(--state-error)]">
-            Manifest Rejected:
-          </strong>{" "}
-          {error}
+          <span className="font-semibold text-[#FF8A80]">Manifest validation failed:</span> {error}{" "}
+          Check that the file is valid JSON containing <code className="text-[var(--accent-secondary)]">packages</code> or{" "}
+          <code className="text-[var(--accent-secondary)]">dependencies</code>.
         </div>
       )}
     </div>
